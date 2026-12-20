@@ -1,6 +1,6 @@
 # ATN Portfolio
 
-Professional portfolio for Ali Tarek Nasr, covering ELV engineering, technical pre-sales and independent digital products.
+Professional portfolio for Ali Tarek Nasr — ELV & Integrated Technology Solutions Engineer. Systems design, technical pre-sales, smart automation and independent digital products. The portfolio headline describes his professional specialization; career history preserves the actual job titles.
 
 ## Run locally
 

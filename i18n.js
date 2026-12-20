@@ -1,11 +1,16 @@
 /* Local bilingual content. All dynamic components use the same translation function. */
 (() => {
  const messages={
+ "ELV & Integrated Technology Solutions Engineer": "مهندس حلول التيار الخفيف والتقنيات المتكاملة",
+ "Systems Design · Technical Pre-Sales · Smart Automation": "تصميم الأنظمة · هندسة ما قبل البيع · الأتمتة الذكية",
+ "Ali Tarek Nasr | ELV & Integrated Technology Solutions Engineer": "علي طارق نصر | مهندس حلول التيار الخفيف والتقنيات المتكاملة",
+ "Ali Tarek Nasr — ELV & Integrated Technology Solutions Engineer. Systems design, technical pre-sales, smart automation and independent digital products.": "علي طارق نصر — مهندس حلول التيار الخفيف والتقنيات المتكاملة. تصميم الأنظمة، وهندسة ما قبل البيع، والأتمتة الذكية، والمنتجات الرقمية المستقلة.",
+ "Ali Tarek Nasr — ELV & Integrated Technology Solutions Engineer": "علي طارق نصر — مهندس حلول التيار الخفيف والتقنيات المتكاملة",
+ "Systems design, technical pre-sales, smart automation and independent digital products.": "تصميم الأنظمة، وهندسة ما قبل البيع، والأتمتة الذكية، والمنتجات الرقمية المستقلة.",
  "Profile": "المسيرة",
  "Professional profile": "المسيرة المهنية",
  "Ali Tarek Nasr": "علي طارق نصر",
- "Technical Pre-Sales Engineer": "مهندس ما قبل البيع",
- "ELV & integrated systems": "التيار الخفيف والأنظمة المتكاملة",
+
  "Jeddah, Saudi Arabia": "جدة، المملكة العربية السعودية",
  "My engineering work brings together field experience, systems design and commercial judgment. I translate project requirements into coordinated technical proposals, from the first drawing and equipment selection to quantities, cost and consultant review.": "تجمع خبرتي الهندسية بين العمل الميداني وتصميم الأنظمة والرؤية التجارية. أحوّل متطلبات المشروعات إلى عروض فنية متكاملة، بدءًا من المخططات واختيار المعدات، وصولًا إلى حصر الكميات والتكلفة ومراجعات الاستشاري.",
  "Alongside my engineering career, I develop independent software products, applying the same attention to system architecture, usability and maintainability.": "وإلى جانب مسيرتي الهندسية، أعمل على تطوير منتجات برمجية مستقلة، بالاهتمام نفسه بمعمارية الأنظمة وسهولة الاستخدام والصيانة.",
@@ -107,7 +112,6 @@
  "ENTERPRISE SOFTWARE": "برمجيات المؤسسات",
  "ISLAMIC MOBILE APP": "تطبيق إسلامي للجوال",
 
- "Ali Tarek Nasr | Engineering & Digital": "علي طارق نصر | الهندسة والاستوديو الرقمي",
  "Home": "الرئيسية",
  "Engineering": "الهندسة",
  "Digital Studio": "الاستوديو الرقمي",
@@ -495,7 +499,7 @@
  "Sahih al-Bukhari, Sahih Muslim, multiple tafsir collections and remembrance": "صحيح البخاري وصحيح مسلم وتفاسير متعددة والأذكار",
  "Reading and audio synchronization, memorization and daily reminders": "مزامنة القراءة مع الصوت والتحفيظ والتذكيرات اليومية",
  "ELV & SMART BUILDINGS · INDEPENDENT SOFTWARE": "التيار الخفيف والمباني الذكية · البرمجيات المستقلة",
- "Technical pre-sales engineer. Independent software developer.": "مهندس ما قبل البيع · مطوّر برمجيات مستقل",
+
  "MY PROFESSIONAL PRACTICE": "مجالات تخصصي",
  "Integrated systems.": "أنظمة متكاملة.",
  "Independent products.": "ومنتجات رقمية مستقلة.",
@@ -662,6 +666,11 @@
   for(const attr of ['aria-label','alt']){
    const value=el.getAttribute(attr);if(value&&messages[value])attributes.push({el,attr,value});
   }
+ }
+ // Localize browser and description metadata along with the visible identity.
+ for (const el of document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]')) {
+  const value=el.getAttribute('content');
+  if(value&&messages[value])attributes.push({el,attr:'content',value});
  }
  const englishTitle=document.title;
  function setLanguage(next,emit=true){

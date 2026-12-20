@@ -186,3 +186,26 @@ html[dir="rtl"] .profile-section-heading h2 { max-width: 100%; }
   .profile-copy,.profile-portrait { animation: none; }
   .profile-inline-link,.career-expand::after,.case-detail summary span::after { transition: none; }
 }
+
+/* Professional identity: allow the full specialization to breathe at every width. */
+.hero-type .home-professional-title {
+  max-width: 960px;
+  margin-inline: auto;
+  font-size: clamp(19px, 2.2vw, 29px);
+  line-height: 1.38;
+  color: #e4efea;
+  text-wrap: balance;
+}
+.hero-type .home-specialisms {
+  margin: 10px auto 0;
+  font-size: clamp(14px, 1.35vw, 18px);
+  line-height: 1.5;
+  color: #b9d2c9;
+  text-wrap: balance;
+}
+.profile-role { text-wrap: balance; line-height: 1.35; }
+.profile-specialism { line-height: 1.6; }
+@media(max-width: 680px) {
+  .hero-type .home-professional-title { font-size: clamp(17px,4.3vw,23px); }
+  .hero-type .home-specialisms { font-size: 13px; }
+}
