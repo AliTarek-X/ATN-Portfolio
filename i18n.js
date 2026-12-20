@@ -117,6 +117,7 @@
  "Digital Studio": "الاستوديو الرقمي",
  "Contact": "تواصل",
  "ALI TAREK NASR": "علي طارق نصر",
+ "I LOVE YOU, ESRAA": "بحبك يا إسراء",
  "ENGINEERING · TECHNOLOGY · DIGITAL INNOVATION": "الهندسة · التكنولوجيا · الابتكار الرقمي",
  "Engineered to connect.": "الهندسة المتكاملة والابتكار الرقمي",
  "Physical systems. Digital experiences.": "أنظمة هندسية. تجارب رقمية.",
