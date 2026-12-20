@@ -1,4 +1,4 @@
-/* V7 — understated portfolio hierarchy and a functional intelligent-residence console. */
+/* Portfolio layout and smart-home console. */
 .skip-content{position:fixed;inset-inline-start:16px;top:-90px;z-index:150;background:#e4f3ed;color:#10201a;padding:12px 18px;border-radius:5px}.skip-content:focus{top:10px}
 .home-evidence.section{padding-block:0 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .home-evidence a{border-top:1px solid #b3d0c954;padding:20px 4px;display:flex;flex-direction:column;gap:5px;transition:border-color .25s}

@@ -1,4 +1,4 @@
-/* Intelligent environments and professional credentials — ATN / V6 */
+/* Engineering systems and professional credentials */
 .smart,.credential-section{border-top:1px solid var(--line);background:radial-gradient(ellipse at 35% 20%,#19302e40,transparent 60%),var(--bg)}
 .smart-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:end;margin-bottom:42px}
 .smart-intro h2{margin-top:12px;line-height:1.06}
