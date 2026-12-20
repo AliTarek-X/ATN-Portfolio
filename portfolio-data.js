@@ -4,7 +4,7 @@ const projectData = [
     "region": "sa",
     "sector": "Residential",
     "title": "Urban residential infrastructure",
-    "description": "Independently developed a large-scale integrated security concept, including coverage, network and recording capacity, infrastructure and connectivity alternatives. Submitted for review; not finally approved."
+    "description": "Independently developed a large-scale integrated security concept, including surveillance coverage, network and recording capacity, infrastructure and connectivity alternatives."
   },
   {
     "region": "sa",
@@ -22,7 +22,7 @@ const projectData = [
     "region": "sa",
     "sector": "Transportation",
     "title": "Multi-site transportation facilities",
-    "description": "ELV design from initial drawings, CCTV coverage studies, active network selection and technical submittals approved by the consultant. Commercial discussions ongoing."
+    "description": "ELV design from initial drawings, CCTV coverage studies, active network architecture, equipment selection and technical documentation."
   },
   {
     "region": "sa",
@@ -34,7 +34,7 @@ const projectData = [
     "region": "sa",
     "sector": "Hospitality",
     "title": "Hotel development",
-    "description": "BOQ-based equipment sourcing, quotations and vendor coordination through an agreed order and receipt of goods."
+    "description": "Equipment sourcing, competitive quotations, vendor negotiations and procurement coordination based on project specifications."
   },
   {
     "region": "sa",
