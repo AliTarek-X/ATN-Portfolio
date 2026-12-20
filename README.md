@@ -35,3 +35,9 @@ The smart-home and Qarar interactions are portfolio demonstrations, not live equ
 Run `python tools/check_site.py` using Python 3 and Node.js to check local asset references, unique IDs, script syntax and project records. Before merging, also verify navigation, language persistence, filters, calculator, smart-home controls, Qarar tabs, certificate dialogs and audio on desktop and mobile.
 
 Font licenses are included beside their respective font files.
+
+### Professional profile
+
+`profile.css` styles the profile portrait, career timeline, engineering perspective, case studies and technical notes; `index.html` contains their public-facing copy. All new sections are available in English and Arabic and use the existing hash navigation. The portrait is an approved styled image; the web version is compressed without changing its composition.
+
+Career periods and roles are presented without employer names. Case studies describe individual contributions and project stages, without client names, confidential drawings, quantities or commercial figures. The open/close career and case details use native HTML controls; no additional library is required.

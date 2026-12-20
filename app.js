@@ -2,8 +2,8 @@
 const tr=value=>window.siteI18n.t(value);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let reduce = motionPreference.matches;
-const routes=['home','engineering','digital','contact'];
-const sub={'home-practice':'home','projects':'engineering','eng-lab':'engineering','smart-home':'engineering','commercial':'engineering','vendors':'engineering','credentials':'engineering','digital-work':'digital','qarar':'digital','midad':'digital'};
+const routes=['home','profile','engineering','digital','contact'];
+const sub={'home-practice':'home','career-journey':'profile','engineering-perspective':'profile','insights':'profile','case-studies':'engineering','projects':'engineering','eng-lab':'engineering','smart-home':'engineering','commercial':'engineering','vendors':'engineering','credentials':'engineering','digital-work':'digital','qarar':'digital','midad':'digital'};
 let active='home';
 function route(initial=false){
  const requested=location.hash.slice(1)||'home',hash=requested==='eng-case'?'projects':requested,target=sub[hash]||hash,page=routes.includes(target)?target:'home',changed=active!==page;
