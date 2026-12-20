@@ -4,7 +4,7 @@ const projectData = [
     "region": "sa",
     "sector": "Residential",
     "title": "Urban residential infrastructure",
-    "description": "City-scale surveillance and connectivity concept: CAD distribution, optics, recording capacity, camera poles and comparison of fiber, wireless and hybrid network designs."
+    "description": "Independently developed a large-scale integrated security concept, including coverage, network and recording capacity, infrastructure and connectivity alternatives. Submitted for review; not finally approved."
   },
   {
     "region": "sa",
@@ -22,7 +22,7 @@ const projectData = [
     "region": "sa",
     "sector": "Transportation",
     "title": "Multi-site transportation facilities",
-    "description": "AutoCAD designs, BOQs and estimation across multiple sites."
+    "description": "ELV design from initial drawings, CCTV coverage studies, active network selection and technical submittals approved by the consultant. Commercial discussions ongoing."
   },
   {
     "region": "sa",
@@ -34,7 +34,7 @@ const projectData = [
     "region": "sa",
     "sector": "Hospitality",
     "title": "Hotel development",
-    "description": "Design review, technical coordination, BOQ and pricing."
+    "description": "BOQ-based equipment sourcing, quotations and vendor coordination through an agreed order and receipt of goods."
   },
   {
     "region": "sa",
@@ -46,7 +46,7 @@ const projectData = [
     "region": "sa",
     "sector": "Conference facilities",
     "title": "Conference room layout study",
-    "description": "Furniture planning and 3D visualizations for six rooms."
+    "description": "Furniture planning and 3D visualizations for conference facilities."
   },
   {
     "region": "sa",
