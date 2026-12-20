@@ -1,0 +1,43 @@
+# ATN Portfolio
+
+Professional portfolio for Ali Tarek Nasr, covering ELV engineering, technical pre-sales and independent digital products.
+
+## Run locally
+
+No build step or application dependencies. From the repository root:
+
+```sh
+python -m http.server 8000
+```
+
+Open http://localhost:8000. GitHub Pages serves the same files from the repository root.
+
+## Where to make changes
+
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Page structure, portfolio copy, links and accessible controls |
+| `portfolio-data.js` | Project records and vendor groups |
+| `i18n.js` | English/Arabic dictionary and language switching |
+| `app.js` | Navigation, project filtering, vendor selection, engineering canvas, tender calculator and Quran audio |
+| `motion.js` | Ambient animation |
+| `smart-home.js` | Interactive room controls, scenes and simulated automation |
+| `qarar.js` | Qarar interface concept |
+| `credentials.js` | Certificate image viewer |
+| `base.css`, `identity.css`, `engineering.css`, `portfolio.css` | Stylesheet layers, loaded in this order |
+
+When adding a project, add its region, sector, title and description to the data file; add corresponding Arabic translations to the dictionary. Use English text as dictionary keys. All public images and fonts are local; the Quran recitation is an external stream.
+
+The smart-home and Qarar interactions are portfolio demonstrations, not live equipment or live business data. Do not add credentials, internal client records or private source material to this public repository.
+
+## Checks
+
+Run `python tools/check_site.py` using Python 3 and Node.js to check local asset references, unique IDs, script syntax and project records. Before merging, also verify navigation, language persistence, filters, calculator, smart-home controls, Qarar tabs, certificate dialogs and audio on desktop and mobile.
+
+Font licenses are included beside their respective font files.
+
+### Professional profile
+
+`profile.css` styles the profile portrait, career timeline, engineering perspective, case studies and technical notes; `index.html` contains their public-facing copy. All new sections are available in English and Arabic and use the existing hash navigation. The portrait is an approved styled image; the web version is compressed without changing its composition.
+
+Career periods and roles are presented without employer names. Case studies describe individual contributions and project stages, without client names, confidential drawings, quantities or commercial figures. The open/close career and case details use native HTML controls; no additional library is required.
