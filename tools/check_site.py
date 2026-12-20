@@ -23,7 +23,7 @@ class Document(HTMLParser):
             if attrs.get(key):
                 self.references.append(attrs[key])
         if tag == 'script' and attrs.get('src'):
-            self.scripts.append(attrs['src'])
+            self.scripts.append(attrs['src'].split('?')[0])
 
 doc = Document()
 doc.feed((ROOT / 'index.html').read_text(encoding='utf-8'))
