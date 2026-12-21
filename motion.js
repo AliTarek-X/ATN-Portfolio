@@ -37,7 +37,7 @@
  for(const f of fields){observer.observe(f.canvas);const parent=f.canvas.parentElement;parent.addEventListener('pointermove',e=>{if(mq.matches||!wind.matches)return;const r=parent.getBoundingClientRect();f.tx=(e.clientX-r.left)/r.width-.5;f.ty=(e.clientY-r.top)/r.height-.5;});parent.addEventListener('pointerleave',()=>{f.tx=f.ty=0})}
  window.addEventListener('resize',()=>{fields.forEach(f=>f.dirty=true);schedule()});
  document.addEventListener('visibilitychange',schedule);mq.addEventListener('change',()=>{fields.forEach(f=>f.dirty=true);schedule()});
- const stage=document.getElementById('midad-showcase');
+ const stage=document.getElementById('litardha-showcase');
  if(stage){stage.addEventListener('pointermove',e=>{if(mq.matches||!wind.matches)return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.setProperty('--px',(-y*5)+'deg');stage.style.setProperty('--py',(x*6)+'deg');stage.style.setProperty('--mx',(x*12)+'px');stage.style.setProperty('--my',(y*10)+'px')});stage.addEventListener('pointerleave',()=>{for(const name of ['--px','--py','--mx','--my'])stage.style.removeProperty(name)})}
  for(const box of document.querySelectorAll('.recitation-wave,.device-wave')){const n=box.classList.contains('device-wave')?29:48;for(let i=0;i<n;i++){const bar=document.createElement('i');bar.style.setProperty('--wave',(20+rand(i+17)*76)+'%');bar.style.setProperty('--delay',(-rand(i+45)*1.8)+'s');box.append(bar)}}
 })();

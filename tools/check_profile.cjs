@@ -17,7 +17,7 @@ const make = id => {
  };
 };
 for(const id of pages) elements.set(id, make(id));
-for(const id of ['recitation-audio','career-journey','engineering-perspective','insights','case-studies','projects','smart-home']) elements.set(id, make(id));
+for(const id of ['recitation-audio','career-journey','engineering-perspective','insights','case-studies','projects','smart-home','litardha','litardha-showcase']) elements.set(id, make(id));
 const nav=pages.map(make);
 const ctx=vm.createContext({
  location:{hash:''},window:{scrollTo(){scrolled='top'}},reduce:true,scenes:[],scheduleScenes(){},
@@ -29,7 +29,7 @@ for(const [hash,page,anchor] of [
  ['', 'home','top'],['#profile','profile','top'],['#career-journey','profile','career-journey'],
  ['#engineering-perspective','profile','engineering-perspective'],['#insights','profile','insights'],
  ['#case-studies','engineering','case-studies'],['#projects','engineering','projects'],
- ['#smart-home','engineering','smart-home'],['#digital','digital','top'],['#contact','contact','top'],
+ ['#smart-home','engineering','smart-home'],['#digital','digital','top'],['#litardha','digital','litardha'],['#litardha-showcase','digital','litardha-showcase'],['#midad','digital','litardha'],['#midad-showcase','digital','litardha-showcase'],['#contact','contact','top'],
  ['#unrecognized','home','top']
 ]){
  ctx.location.hash=hash;vm.runInContext('route(true)',ctx);

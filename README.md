@@ -24,7 +24,7 @@ Open http://localhost:8000. GitHub Pages serves the same files from the reposito
 | `smart-home.js` | Interactive room controls, scenes and simulated automation |
 | `qarar.js` | Qarar interface concept |
 | `credentials.js` | Certificate image viewer |
-| `base.css`, `identity.css`, `engineering.css`, `portfolio.css` | Stylesheet layers, loaded in this order |
+| `base.css`, `identity.css`, `engineering.css`, `portfolio.css`, `profile.css`, `litardha.css` | Stylesheet layers, loaded in this order |
 
 When adding a project, add its region, sector, title and description to the data file; add corresponding Arabic translations to the dictionary. Use English text as dictionary keys. All public images and fonts are local; the Quran recitation is an external stream.
 
@@ -41,3 +41,7 @@ Font licenses are included beside their respective font files.
 `profile.css` styles the profile portrait, career timeline, engineering perspective, case studies and technical notes; `index.html` contains their public-facing copy. All new sections are available in English and Arabic and use the existing hash navigation. The portrait is an approved styled image; the web version is compressed without changing its composition.
 
 Career periods and roles are presented without employer names. Case studies describe individual contributions and technical disciplines rather than administrative project status. Describe concept designs and engineering work accurately without implying execution or completion. Do not publish client identities, internal project files, exact quantities, pricing, procurement documents, supplier contacts or identifiable system layouts. Vendor partnership registrations are undertaken on behalf of the employer, and the brand list indicates technology experience rather than a claim of personal partnerships. The open/close career and case details use native HTML controls; no additional library is required.
+
+### LITARDHA | لِتَرْضَىٰ
+
+The digital studio displays the three supplied visual identity artworks (emerald, ivory and moonlight) at their original resolution. Their full-size views are linked directly; the shared recitation player and bilingual navigation are retained. Legacy product hash links redirect internally to the new identity. Run `node tools/check_litardha.cjs` to verify the artwork, bilingual identity and shared audio behavior.

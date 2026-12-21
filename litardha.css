@@ -1,0 +1,46 @@
+/* LITARDHA — the original visual-identity boards, in the ATN presentation. */
+.litardha .product-heading > div{min-width:0}
+.litardha .product-heading h2{font-size:clamp(46px,6.9vw,106px);line-height:1.04;letter-spacing:-.062em;color:#f5f1e6}
+.litardha .product-heading .arabic-product{font:400 clamp(28px,3.3vw,48px)/1.65 NotoNaskh,serif;color:#d8c194;text-align:left;margin-top:8px}
+.litardha .litardha-latin{display:none;font-size:clamp(15px,2vw,24px);letter-spacing:.23em;color:#d8c194;margin-top:6px;text-align:right}
+html[dir="rtl"] .litardha .product-heading h2{font-family:NotoNaskh,serif;font-weight:400;font-size:clamp(66px,9vw,132px);line-height:1.17;letter-spacing:0}
+html[dir="rtl"] .litardha .litardha-latin{display:block}
+.litardha .litardha-stage{min-height:0;padding:clamp(32px,5vw,68px) clamp(12px,3.6vw,52px) clamp(24px,4vw,48px);gap:clamp(20px,3.5vw,44px);background:radial-gradient(ellipse at 48% 30%,#19392c,#0c1916 55%,#090e10);border-color:#d1b87c31}
+.litardha .litardha-stage-glow{background:radial-gradient(ellipse at 20% 36%,#21614855,transparent 48%),radial-gradient(ellipse at 84% 65%,#3d387655,transparent 58%),radial-gradient(ellipse at 50% 4%,#c5a96622,transparent 55%);opacity:1}
+.litardha .litardha-stage-intro{margin:0;gap:8px;width:100%}
+.litardha .litardha-stage-intro .overline{color:#c4b184;font-size:11px;letter-spacing:.17em}
+.litardha .litardha-stage-intro .litardha-verse{font:400 clamp(25px,3.7vw,49px)/1.8 NotoNaskh,serif;color:#f0dcad;letter-spacing:0;text-wrap:balance;margin:0}
+.litardha .litardha-stage-intro .litardha-verse-source{font-size:12px;letter-spacing:.06em;color:#b8c5bc;margin:0}
+.litardha-gallery{display:grid;grid-template-columns:minmax(0,1.371fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.5vw,24px);width:100%;max-width:1180px;direction:ltr;align-items:start;position:relative;z-index:1}
+.litardha-visual{margin:0;min-width:0;--theme-color:#4bb68d;--theme-edge:#9dc6ad44}
+.litardha-visual-ivory{--theme-color:#e7d8b8;--theme-edge:#e7d8b84d}
+.litardha-visual-moonlight{--theme-color:#a9a0e5;--theme-edge:#a9a0e54a}
+.litardha-visual a{display:block;overflow:hidden;border:1px solid var(--theme-edge);border-radius:clamp(9px,1.2vw,18px);background:#111c17;box-shadow:0 18px 42px #0007;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.litardha-visual img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.litardha-visual a:focus-visible{outline:2px solid var(--theme-color);outline-offset:4px}
+@media(hover:hover){.litardha-visual a:hover{transform:translateY(-4px);border-color:var(--theme-color);box-shadow:0 20px 48px #0009}}
+.litardha-visual figcaption{color:#d3d9d4;display:flex;justify-content:center;align-items:center;gap:9px;font-size:13px;margin-top:13px;letter-spacing:.06em}
+html[dir="rtl"] .litardha-visual figcaption{direction:rtl;letter-spacing:0}
+.litardha-swatch{width:9px;height:9px;border-radius:50%;background:var(--theme-color);box-shadow:0 0 12px var(--theme-edge);flex:none}
+.litardha-preview-player{width:min(100%,490px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 18px;background:#0c1a16e6;border:1px solid #d1b87c38;border-radius:14px;box-shadow:0 12px 38px #0004;position:relative;z-index:2}
+.litardha-preview-player .device-play{width:44px;font-size:15px}
+.litardha-preview-track{display:grid;gap:4px;min-width:0}
+.litardha-preview-track b{font-size:14px;color:#f0e5c9;line-height:1.4}
+.litardha-preview-track>span{font-size:12px;color:#b8c3bc;line-height:1.4}
+.litardha-preview-track .device-audio-progress{margin-top:3px}
+.litardha-preview-track .device-player-row{font-size:10px}
+.litardha-preview-player .device-wave{width:74px;max-width:12vw;height:27px;gap:2px}
+.litardha .recitation:before{background-image:url(litardha-moonlight.webp);opacity:.08}
+@media(max-width:760px){
+ .litardha .product-heading h2{font-size:clamp(46px,11.3vw,83px)}
+ .litardha-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+ .litardha-visual-emerald{grid-column:1/-1;max-width:500px;width:100%;justify-self:center}
+ .litardha-visual figcaption{font-size:12px;margin-top:8px}
+ .litardha .litardha-stage{padding-inline:12px;gap:24px}
+ .litardha-preview-player{padding:12px;gap:10px}
+ .litardha-preview-player .device-play{width:42px}
+ .litardha-preview-player .device-wave{width:48px}
+}
+@media(prefers-reduced-motion:reduce){.litardha-visual a{transition:none}.litardha-visual a:hover{transform:none}}
+
+.litardha-preview-status{grid-column:1/-1;font-size:12px;color:#d6c8a9;line-height:1.5;margin:0}

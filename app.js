@@ -3,10 +3,10 @@ const tr=value=>window.siteI18n.t(value);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let reduce = motionPreference.matches;
 const routes=['home','profile','engineering','digital','contact'];
-const sub={'home-practice':'home','career-journey':'profile','engineering-perspective':'profile','insights':'profile','case-studies':'engineering','projects':'engineering','eng-lab':'engineering','smart-home':'engineering','commercial':'engineering','vendors':'engineering','credentials':'engineering','digital-work':'digital','qarar':'digital','midad':'digital'};
+const sub={'home-practice':'home','career-journey':'profile','engineering-perspective':'profile','insights':'profile','case-studies':'engineering','projects':'engineering','eng-lab':'engineering','smart-home':'engineering','commercial':'engineering','vendors':'engineering','credentials':'engineering','digital-work':'digital','qarar':'digital','litardha':'digital','litardha-showcase':'digital'};
 let active='home';
 function route(initial=false){
- const requested=location.hash.slice(1)||'home',hash=requested==='eng-case'?'projects':requested,target=sub[hash]||hash,page=routes.includes(target)?target:'home',changed=active!==page;
+ const requested=location.hash.slice(1)||'home',hash=({'eng-case':'projects','midad':'litardha','midad-showcase':'litardha-showcase'})[requested]||requested,target=sub[hash]||hash,page=routes.includes(target)?target:'home',changed=active!==page;
  if(page!=='digital')document.getElementById('recitation-audio').pause();
  active=page;document.body.dataset.view=page;
  routes.forEach(id=>{const el=document.getElementById(id);el.hidden=id!==page;el.classList.toggle('active',id===page)});
@@ -75,10 +75,10 @@ const drawers={masterplan,building};let last=0,sceneFrame=0;function scheduleSce
 
 const audio=document.getElementById('recitation-audio'),toggle=document.getElementById('audio-toggle'),seek=document.getElementById('audio-seek'),icon=document.getElementById('play-icon'),status=document.getElementById('audio-status');
 const timeText=s=>Number.isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'—';
-const stagePlay=document.getElementById('midad-stage-play'),stageTime=document.getElementById('stage-time');
-const stage=document.getElementById('midad-showcase'),recitation=document.querySelector('.recitation');
+const stagePlay=document.getElementById('litardha-stage-play'),stageTime=document.getElementById('stage-time'),stageStatus=document.getElementById('litardha-stage-status');
+const stage=document.getElementById('litardha-showcase'),recitation=document.querySelector('.recitation');
 let audioMessage='';
-function setAudioMessage(message){audioMessage=message;status.textContent=tr(message)}
+function setAudioMessage(message){audioMessage=message;status.textContent=tr(message);if(stageStatus){stageStatus.textContent=tr(message);stageStatus.hidden=!message}}
 function audioState(){const playing=!audio.paused&&!audio.ended;icon.textContent=playing?'Ⅱ':'▶';if(stagePlay)stagePlay.textContent=playing?'Ⅱ':'▶';for(const b of [toggle,stagePlay])b?.setAttribute('aria-label',tr(playing?'Pause Quran recitation':'Play Quran recitation'));stage?.classList.toggle('is-playing',playing);recitation?.classList.toggle('is-playing',playing)}
 async function toggleRecitation(){if(!audio.paused){audio.pause();return;}setAudioMessage('Loading recitation…');try{await audio.play();setAudioMessage('')}catch(e){setAudioMessage('The external audio stream is unavailable. Try again or open the verse link below.')}audioState()}
 toggle.addEventListener('click',toggleRecitation);stagePlay?.addEventListener('click',toggleRecitation);

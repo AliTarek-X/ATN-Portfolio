@@ -78,7 +78,7 @@
  "Implementation perspective": "منظور التنفيذ",
  "Field experience informs how I draw, quantify and coordinate a system. Practical installation, accessibility and maintenance matter from the design stage.": "تنعكس خبرتي الميدانية على إعداد المخططات والحصر والتنسيق. قابلية التركيب والوصول والصيانة اعتبارات أساسية منذ مرحلة التصميم.",
  "Independent development": "التطوير المستقل",
- "Software development reinforces the importance of clear architecture, testing and version control. Qarar and Midad represent this part of my work.": "يعزز تطوير البرمجيات أهمية وضوح المعمارية والاختبار وإدارة الإصدارات. ويمثل قرار ومداد هذا الجانب من عملي.",
+ "Software development reinforces the importance of clear architecture, testing and version control. Qarar and LITARDHA represent this part of my work.": "يعزز تطوير البرمجيات أهمية وضوح المعمارية والاختبار وإدارة الإصدارات. ويمثل قرار ولِتَرْضَىٰ هذا الجانب من عملي.",
  "Tender completeness": "اكتمال نطاق التسعير",
  "A BOQ is only as complete as its interfaces.": "قائمة الكميات لا تكتمل دون تغطية واجهات الربط.",
  "A missing license, mounting accessory or installation allowance can remain invisible until procurement. Reviewing the connections between systems and commercial line items before submission helps expose such omissions.": "قد يظل الترخيص أو ملحق التثبيت أو تكلفة التركيب غير ظاهر حتى مرحلة الشراء. مراجعة نقاط الربط بين الأنظمة وبنود العرض التجاري قبل تقديمه تساعد على اكتشاف هذه الفجوات.",
@@ -314,7 +314,7 @@
  "One structured environment.": "بيئة عمل واحدة منظمة.",
  "Requirements, workflows and information architecture brought together through independent software development.": "جمع المتطلبات ومسارات العمل وهيكلة المعلومات من خلال تطوير برمجي مستقل.",
 
- "Midad": "مِداد",
+ "LITARDHA": "لِتَرْضَىٰ",
  "A quieter digital companion.": "رفيق رقمي أكثر هدوءًا.",
  "Quran, knowledge and remembrance — a thoughtful Islamic experience designed to be part of everyday life.": "القرآن والمعرفة والذكر — تجربة إسلامية مدروسة لتكون جزءًا من الحياة اليومية.",
 
@@ -472,10 +472,10 @@
  "I translate client preferences, technical requirements and budget constraints into an informed technology selection. Vendor relationships support access to technical expertise, alternatives and commercially aligned proposals.": "أترجم تفضيلات العميل ومتطلباته الفنية وقيود الميزانية إلى اختيارات تقنية مدروسة. وتدعم علاقاتي بالمورّدين الوصول إلى الخبرات الفنية والبدائل والعروض المتوافقة تجاريًا.",
  "Experience across installation, troubleshooting, leadership and pre-sales informs the way I design today: with an understanding of implementation as well as specification.": "خبرتي في التركيب والدعم الفني والقيادة والهندسة قبل البيع تشكّل منهجي في التصميم اليوم؛ بفهم للتنفيذ إلى جانب المواصفات.",
  "An independent product practice. I apply the same systems thinking to software: define the problem, architect the experience, build, test and refine.": "مسار مستقل لتطوير المنتجات الرقمية. أطبّق المنهج الهندسي نفسه على البرمجيات: تحديد المشكلة، وبناء المعمارية وتجربة الاستخدام، ثم التطوير والاختبار والتحسين.",
- "Qarar focuses on business operations. Midad brings Quran reading, listening and Islamic reference material into one mobile app.": "يركّز قرار على إدارة عمليات الأعمال، ويجمع مداد قراءة القرآن والاستماع إليه والمراجع الإسلامية في تطبيق واحد.",
+ "Qarar focuses on business operations. LITARDHA brings Quran reading, listening and Islamic reference material into one mobile app.": "يركّز قرار على إدارة عمليات الأعمال، ويجمع لِتَرْضَىٰ قراءة القرآن والاستماع إليه والمراجع الإسلامية في تطبيق واحد.",
  "Qarar is an independent ERP project designed to organize business records, workflows and reporting in a shared workspace.": "قرار مشروع مستقل لتخطيط موارد المؤسسات، يهدف إلى تنظيم سجلات الأعمال ومسارات العمل والتقارير في مساحة مشتركة.",
  "The product design focuses on how business records relate to one another, how tasks move through a workflow and how information reaches the people reviewing it.": "يركّز تصميم المنتج على ترابط سجلات الأعمال، وانتقال المهام بين مراحل العمل، ووصول المعلومات إلى من يراجعها.",
- "Midad is an Arabic-first Islamic app for reading and listening to the Quran, finding Islamic reference material and keeping up with daily remembrance.": "مداد تطبيق إسلامي عربي لقراءة القرآن والاستماع إليه، والبحث في المراجع الإسلامية، والمحافظة على الأذكار اليومية.",
+ "LITARDHA is an Arabic-first Islamic app for reading and listening to the Quran, finding Islamic reference material and keeping up with daily remembrance.": "لِتَرْضَىٰ تطبيق إسلامي عربي لقراءة القرآن والاستماع إليه، والبحث في المراجع الإسلامية، والمحافظة على الأذكار اليومية.",
  "I work through product requirements, architecture, AI-assisted development, version control and testing, with an emphasis on practical use and long-term maintenance.": "أعمل على متطلبات المنتج ومعماريته وتطويره بمساعدة الذكاء الاصطناعي، وإدارة الإصدارات والاختبار، مع التركيز على الاستخدام العملي وسهولة الصيانة.",
  "Open to meaningful conversations about complex ELV and automation challenges, technical collaborations and independent software products.": "متاح للنقاش حول تحديات التيار الخفيف والأتمتة المعقدة، والتعاون الفني، والمنتجات البرمجية المستقلة.",
  "Smart home & automation": "المنزل الذكي والأتمتة",
@@ -567,7 +567,7 @@
  "Professional credentials": "الشهادات المهنية",
  "Original certificates and issuer verification": "الشهادات الأصلية وإمكانية التحقق",
  "Independent products": "المنتجات المستقلة",
- "Qarar ERP and Midad": "قرار ERP ومِداد",
+ "Qarar ERP and LITARDHA": "قرار ERP ولِتَرْضَىٰ",
  "Smart residence": "منزل ذكي",
  "Interactive simulation": "محاكاة تفاعلية",
  "Experience view": "وضع العرض",
@@ -681,6 +681,18 @@
  "Technical and commercial pre-sales for retail facilities across multiple branches.": "أعمال هندسة ما قبل البيع الفنية والتجارية لمنشآت التجزئة عبر عدة فروع.",
  "Cinema facilities": "منشآت ودور السينما",
  "ELV technical and commercial pre-sales across cinema locations.": "أعمال هندسة ما قبل البيع للتيار الخفيف، فنيًا وتجاريًا، عبر مواقع لدور السينما.",
+ "VISUAL IDENTITY": "الهوية البصرية",
+ "Ta-Ha · 20:84": "طه · ٢٠:٨٤",
+ "LITARDHA visual themes": "أنماط الهوية البصرية لتطبيق لِتَرْضَىٰ",
+ "View the emerald visual identity at full size": "عرض الهوية الزمردية بالحجم الكامل",
+ "LITARDHA emerald visual identity, Quran reading and recitation interfaces": "الهوية الزمردية لتطبيق لِتَرْضَىٰ وواجهات قراءة القرآن والتلاوات",
+ "Emerald": "زمردي",
+ "View the ivory visual identity at full size": "عرض الهوية العاجية بالحجم الكامل",
+ "LITARDHA warm ivory Quran dashboard": "واجهة القرآن العاجية لتطبيق لِتَرْضَىٰ",
+ "Ivory": "عاجي",
+ "View the moonlight visual identity at full size": "عرض الهوية الليلية بالحجم الكامل",
+ "LITARDHA midnight Quran dashboard": "واجهة القرآن الليلية لتطبيق لِتَرْضَىٰ",
+ "Moonlight": "ليلي",
  "On": "تشغيل"
 };
  const doc=document.documentElement;
@@ -688,7 +700,7 @@
  try{const saved=localStorage.getItem('atn.language');if(saved==='ar')lang='ar';}catch{}
  const tr=value=>lang==='ar'?(messages[value]??value):value;
  const entries=[];
- const skip='script, style, .atn-mark, [lang="ar"], .language-switch, #project-list, #vendor-tabs, #vendor-names, .lab-info, [data-hc-dynamic], [data-hc-room-level], [data-qarar-dynamic], #project-count, #sector-filter, #smart-scene-label, #smart-curtain-readout, #smart-curtain-button, #mode-label, #q-out, #c-out, #m-out, #loss, #sales, #audio-status, #play-icon, #stage-time, #audio-current, #audio-duration';
+ const skip='script, style, .atn-mark, .litardha-latin, [lang="ar"], .language-switch, #project-list, #vendor-tabs, #vendor-names, .lab-info, [data-hc-dynamic], [data-hc-room-level], [data-qarar-dynamic], #project-count, #sector-filter, #smart-scene-label, #smart-curtain-readout, #smart-curtain-button, #mode-label, #q-out, #c-out, #m-out, #loss, #sales, #audio-status, #litardha-stage-status, #play-icon, #stage-time, #audio-current, #audio-duration';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
   const node=walker.currentNode;
