@@ -685,7 +685,7 @@
  "Ta-Ha · 20:84": "طه · ٢٠:٨٤",
  "LITARDHA visual themes": "أنماط الهوية البصرية لتطبيق لِتَرْضَىٰ",
  "View the emerald visual identity at full size": "عرض الهوية الزمردية بالحجم الكامل",
- "LITARDHA emerald visual identity, Quran reading and recitation interfaces": "الهوية الزمردية لتطبيق لِتَرْضَىٰ وواجهات قراءة القرآن والتلاوات",
+ "LITARDHA emerald Quran dashboard": "واجهة القرآن الزمردية لتطبيق لِتَرْضَىٰ",
  "Emerald": "زمردي",
  "View the ivory visual identity at full size": "عرض الهوية العاجية بالحجم الكامل",
  "LITARDHA warm ivory Quran dashboard": "واجهة القرآن العاجية لتطبيق لِتَرْضَىٰ",

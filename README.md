@@ -44,4 +44,4 @@ Career periods and roles are presented without employer names. Case studies desc
 
 ### LITARDHA | لِتَرْضَىٰ
 
-The digital studio displays the three supplied visual identity artworks (emerald, ivory and moonlight) at their original resolution. Their full-size views are linked directly; the shared recitation player and bilingual navigation are retained. Legacy product hash links redirect internally to the new identity. Run `node tools/check_litardha.cjs` to verify the artwork, bilingual identity and shared audio behavior.
+The digital studio displays the three supplied visual identity artworks (emerald, ivory and moonlight) in equal-sized frames, with their original proportions preserved. Their full-size views are linked directly; the single recitation player and bilingual navigation are retained. Legacy product hash links redirect internally to the new identity. Run `node tools/check_litardha.cjs` to verify the artwork, bilingual identity and shared audio behavior.

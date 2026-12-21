@@ -73,21 +73,21 @@ let points=[[-.82,y-.02,-.51],[.75,y-.02,-.51],[.75,y-.02,.52],[.02,y-.02,.52]];
 const drawers={masterplan,building};let last=0,sceneFrame=0;function scheduleScenes(){if(!sceneFrame&&!document.hidden&&(scenes.some(s=>s.dirty||(!reduce&&s.visible))))sceneFrame=requestAnimationFrame(frame)}function frame(now){sceneFrame=0;if(now-last>32){last=now;for(const s of scenes){const w=s.c.clientWidth,h=s.c.clientHeight;if(!w||!h){s.dirty=false;continue}if(!s.visible&&!s.dirty)continue;let changed=s.w!==w||s.h!==h;if(changed){s.w=w;s.h=h;s.c.width=Math.round(w*dpr);s.c.height=Math.round(h*dpr);s.ctx.setTransform(dpr,0,0,dpr,0,0);s.dirty=true}if(reduce&&!s.dirty)continue;s.x=lerp(s.x,s.tx,.07);s.y=lerp(s.y,s.ty,.07);drawers[s.c.dataset.scene](s,reduce?0:now/1000);s.dirty=false}}if(scenes.some(s=>s.visible&&!reduce||s.dirty))scheduleScenes()}window.addEventListener('resize',()=>{scenes.forEach(s=>s.dirty=true);scheduleScenes()});
 
 
-const audio=document.getElementById('recitation-audio'),toggle=document.getElementById('audio-toggle'),seek=document.getElementById('audio-seek'),icon=document.getElementById('play-icon'),status=document.getElementById('audio-status');
+const audio=document.getElementById('recitation-audio'),seek=document.getElementById('audio-seek');
 const timeText=s=>Number.isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'—';
 const stagePlay=document.getElementById('litardha-stage-play'),stageTime=document.getElementById('stage-time'),stageStatus=document.getElementById('litardha-stage-status');
-const stage=document.getElementById('litardha-showcase'),recitation=document.querySelector('.recitation');
+const stage=document.getElementById('litardha-showcase'),stageCurrent=document.getElementById('stage-current');
 let audioMessage='';
-function setAudioMessage(message){audioMessage=message;status.textContent=tr(message);if(stageStatus){stageStatus.textContent=tr(message);stageStatus.hidden=!message}}
-function audioState(){const playing=!audio.paused&&!audio.ended;icon.textContent=playing?'Ⅱ':'▶';if(stagePlay)stagePlay.textContent=playing?'Ⅱ':'▶';for(const b of [toggle,stagePlay])b?.setAttribute('aria-label',tr(playing?'Pause Quran recitation':'Play Quran recitation'));stage?.classList.toggle('is-playing',playing);recitation?.classList.toggle('is-playing',playing)}
-async function toggleRecitation(){if(!audio.paused){audio.pause();return;}setAudioMessage('Loading recitation…');try{await audio.play();setAudioMessage('')}catch(e){setAudioMessage('The external audio stream is unavailable. Try again or open the verse link below.')}audioState()}
-toggle.addEventListener('click',toggleRecitation);stagePlay?.addEventListener('click',toggleRecitation);
+function setAudioMessage(message){audioMessage=message;stageStatus.textContent=tr(message);stageStatus.hidden=!message}
+function audioState(){const playing=!audio.paused&&!audio.ended;stagePlay.textContent=playing?'Ⅱ':'▶';stagePlay.setAttribute('aria-label',tr(playing?'Pause Quran recitation':'Play Quran recitation'));stage.classList.toggle('is-playing',playing)}
+async function toggleRecitation(){if(!audio.paused){audio.pause();return;}setAudioMessage('Loading recitation…');try{await audio.play();setAudioMessage('')}catch(e){if(e?.name==='AbortError'&&audio.paused)setAudioMessage('');else setAudioMessage('The external audio stream is unavailable. Try again or open the verse link below.')}audioState()}
+stagePlay.addEventListener('click',toggleRecitation);
 audio.addEventListener('playing',()=>{setAudioMessage('');audioState()});
 for(const event of ['play','pause','ended'])audio.addEventListener(event,audioState);
-audio.addEventListener('error',()=>{setAudioMessage('The external audio stream could not load. Open the verse link below.');audioState();});
-audio.addEventListener('loadedmetadata',()=>{seek.disabled=!Number.isFinite(audio.duration);document.getElementById('audio-duration').textContent=timeText(audio.duration);if(stageTime)stageTime.textContent=timeText(audio.duration);});
-audio.addEventListener('timeupdate',()=>{document.getElementById('audio-current').textContent=timeText(audio.currentTime);document.getElementById('stage-current').textContent=timeText(audio.currentTime);if(Number.isFinite(audio.duration)&&audio.duration>0){seek.value=100*audio.currentTime/audio.duration;stage?.style.setProperty('--play-progress',seek.value+'%');}});
-seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(seek.value)/100;});
+audio.addEventListener('error',()=>{setAudioMessage('The external audio stream could not load. Open the verse link below.');audioState()});
+audio.addEventListener('loadedmetadata',()=>{seek.disabled=!Number.isFinite(audio.duration);stageTime.textContent=timeText(audio.duration)});
+audio.addEventListener('timeupdate',()=>{stageCurrent.textContent=timeText(audio.currentTime);if(Number.isFinite(audio.duration)&&audio.duration>0){seek.value=100*audio.currentTime/audio.duration;stage.style.setProperty('--play-progress',seek.value+'%')}});
+seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(seek.value)/100});
 if(!reduce&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('shown');observer.unobserve(e.target)}}},{threshold:.09});for(const el of document.querySelectorAll('.reveal')){el.classList.add('motion-ready');observer.observe(el)}}
 document.addEventListener('site:language',()=>{renderProjects(projectRegion);selectVendor(selectedVendor);calculate();setSystem(mode);audioState();setAudioMessage(audioMessage)});setSystem(mode);audioState();window.addEventListener('hashchange',()=>route());route(true);scheduleScenes();document.addEventListener('visibilitychange',scheduleScenes);
 motionPreference.addEventListener('change', event => {
