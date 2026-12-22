@@ -3,7 +3,7 @@ const tr=value=>window.siteI18n.t(value);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let reduce = motionPreference.matches;
 const routes=['home','profile','engineering','digital','contact'];
-const sub={'home-practice':'home','career-journey':'profile','engineering-perspective':'profile','insights':'profile','case-studies':'engineering','projects':'engineering','eng-lab':'engineering','smart-home':'engineering','commercial':'engineering','vendors':'engineering','credentials':'engineering','digital-work':'digital','qarar':'digital','litardha':'digital','litardha-showcase':'digital'};
+const sub={'transformation':'home','home-practice':'home','career-journey':'profile','engineering-perspective':'profile','insights':'profile','case-studies':'engineering','projects':'engineering','eng-lab':'engineering','smart-home':'engineering','commercial':'engineering','vendors':'engineering','credentials':'engineering','digital-work':'digital','qarar':'digital','litardha':'digital','litardha-showcase':'digital'};
 let active='home';
 function route(initial=false){
  const requested=location.hash.slice(1)||'home',hash=({'eng-case':'projects','midad':'litardha','midad-showcase':'litardha-showcase'})[requested]||requested,target=sub[hash]||hash,page=routes.includes(target)?target:'home',changed=active!==page;

@@ -1,6 +1,16 @@
 /* Local bilingual content. All dynamic components use the same translation function. */
 (() => {
  const messages={
+ "Explore the journey": "استكشف الرحلة",
+ "Watch The Transformation film": "شاهد فيلم التحوّل",
+ "A PROFESSIONAL JOURNEY": "رحلة مهنية",
+ "The Transformation.": "التحوّل.",
+ "From the realities of field execution to engineering solutions in a new market.": "من واقع التنفيذ الميداني إلى هندسة الحلول في سوق جديد.",
+ "Watch the film": "شاهد الفيلم",
+ "Watch my journey": "شاهد رحلتي",
+ "ELV Technical Support & Project Execution · Egypt": "الدعم الفني لأنظمة التيار الخفيف وتنفيذ المشروعات · مصر",
+ "Technical troubleshooting, site leadership and project delivery": "حل المشكلات الفنية وقيادة التنفيذ وتسليم المشروعات",
+ "Provided remote and on-site support to technicians and internal IT users across ELV and ICT systems. Took responsibility for a major multi-building project, coordinating AutoCAD drawings, installation crews, materials, consultant meetings, testing and final handover.": "قدّمت الدعم الفني عن بُعد وفي المواقع للفنيين وموظفي الشركة في أنظمة التيار الخفيف وتقنية المعلومات. تولّيت مسؤولية مشروع كبير متعدد المباني، شملت رسومات الأوتوكاد، وفرق التنفيذ، والمواد، واجتماعات الاستشاريين، والاختبارات والتسليم النهائي.",
  "I develop integrated ELV solutions, bringing system engineering and commercial strategy together. I also build independent software products.": "أطوّر حلولًا متكاملة للتيار الخفيف، تجمع بين هندسة الأنظمة والرؤية التجارية، وإلى جانب ذلك أعمل على تطوير منتجات برمجية مستقلة.",
  "Integrated systems and project experience across sectors": "حلول متكاملة وخبرات هندسية عبر قطاعات متنوعة",
  "I turn drawings and specifications into engineered solutions, coordinated quantities, technical submissions and commercially viable proposals.": "أحوّل المخططات والمواصفات إلى حلول هندسية متكاملة وكميات منسّقة وتقديمات فنية وعروض مدروسة تجاريًا.",
