@@ -1,6 +1,7 @@
 /* Local bilingual content. All dynamic components use the same translation function. */
 (() => {
  const messages={
+ "Download CV (PDF)": "تحميل السيرة الذاتية (PDF)",
  "Explore the journey": "استكشف الرحلة",
  "Watch The Transformation film": "شاهد فيلم التحوّل",
  "A PROFESSIONAL JOURNEY": "رحلة مهنية",
