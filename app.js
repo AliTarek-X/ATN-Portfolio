@@ -1,9 +1,9 @@
 'use strict';
 const tr=value=>window.siteI18n.t(value);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-let reduce = motionPreference.matches;
+let reduce = motionPreference.matches || document.documentElement.dataset.effects==='reduced';
 const routes=['home','profile','engineering','digital','contact'];
-const sub={'transformation':'home','home-practice':'home','career-journey':'profile','engineering-perspective':'profile','insights':'profile','case-studies':'engineering','projects':'engineering','eng-lab':'engineering','smart-home':'engineering','commercial':'engineering','vendors':'engineering','credentials':'engineering','digital-work':'digital','qarar':'digital','litardha':'digital','litardha-showcase':'digital'};
+const sub={'ecosystem':'home','tools':'engineering','showcase':'engineering','transformation':'home','home-practice':'home','career-journey':'profile','engineering-perspective':'profile','insights':'profile','case-studies':'engineering','projects':'engineering','eng-lab':'engineering','smart-home':'engineering','commercial':'engineering','vendors':'engineering','credentials':'engineering','digital-work':'digital','qarar':'digital','litardha':'digital','litardha-showcase':'digital'};
 let active='home';
 function route(initial=false){
  const requested=location.hash.slice(1)||'home',hash=({'eng-case':'projects','midad':'litardha','midad-showcase':'litardha-showcase'})[requested]||requested,target=sub[hash]||hash,page=routes.includes(target)?target:'home',changed=active!==page;
@@ -50,7 +50,34 @@ function renderProjects(region = projectRegion) {
   metadata.textContent = tr(project.region === 'sa' ? 'Saudi Arabia' : 'Egypt') + ' / ' + tr(project.sector);
   title.textContent = tr(project.title);
   description.textContent = tr(project.description);
-  card.append(metadata, title, description);
+  const front=document.createElement('div');front.className='project-front';
+  const image=document.createElement('img');image.className='project-image';image.loading='lazy';image.alt='';
+  const assets={'Residential':'project-art/residence.webp','Hospitality':'project-art/hospitality.webp','Automotive':'project-art/automotive.webp','Transportation':'project-art/logistics.webp','Sports':'project-art/stadium.webp','Conference facilities':'project-art/conference.webp','Retail':'project-art/retail.webp','Entertainment':'project-art/cinema.webp','Institutional':'project-art/institutional.webp'};
+  image.src=assets[project.sector]||'project-art/network.webp';
+  if(project.title==='Hotel development')image.src='project-art/institutional.webp';
+  if(project.title==='Multiple hotel projects')image.src='campus-night.webp';
+  if(project.title==='Hospitality & institutional facilities')image.src='project-art/institutional.webp';
+  if(project.title==='Conference audio system')image.src='project-art/conference.webp';
+  const content=document.createElement('div');content.className='project-front-content';
+  const hint=document.createElement('span');hint.className='project-reveal-hint';hint.textContent=tr('View details');
+  content.append(metadata,title,hint);front.append(image,content);
+  const rear=document.createElement('div');rear.className='project-rear';
+  const heading=document.createElement('h3');heading.textContent=tr(project.title);
+  const back=document.createElement('button');back.type='button';back.textContent=tr('Back to overview');back.className='project-reveal-hint';
+  const idx=projectData.indexOf(project), note=caseNotes[idx], arabic=window.siteI18n.language==='ar';
+  const scope=document.createElement('span');scope.className='project-scope';scope.textContent=note[arabic?1:0];
+  const summary=document.createElement('p');summary.textContent=note[arabic?3:2];
+  const read=document.createElement('button');read.type='button';read.className='project-read';read.textContent=tr('Read case');read.addEventListener('click',e=>{e.stopPropagation();window.atnOpenCase?.(idx,read)});
+  back.textContent=tr('Back to overview');back.className='project-back-hint';
+  rear.append(scope,heading,summary,read,back);
+  card.classList.add('flip-project');card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-expanded','false');card.setAttribute('aria-label',tr(project.title)+' — '+tr('View details'));
+  const rotor=document.createElement("div");rotor.className="project-rotor";rotor.append(front,rear);card.append(rotor);card.dataset.caseIndex=idx;
+  let pinned=false,hovered=false;
+  const sync=()=>{const on=pinned||hovered;if(card.classList.contains('is-flipped')!==on){card.classList.toggle('is-flipped',on);document.dispatchEvent(new Event('atn:flip'));}read.tabIndex=on?0:-1;back.tabIndex=on?0:-1;card.setAttribute('aria-expanded',String(on));front.setAttribute('aria-hidden',String(on));rear.setAttribute('aria-hidden',String(!on));};
+  const toggle=()=>{if(pinned){pinned=false;hovered=false;}else pinned=true;sync();};
+  card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&document.documentElement.dataset.effects!=='reduced'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){hovered=true;sync();}});
+  card.addEventListener('pointerleave',()=>{hovered=false;sync();});
+  back.addEventListener('click',e=>{e.stopPropagation();pinned=false;hovered=false;sync();card.focus({preventScroll:true})});card.addEventListener('click',toggle);card.addEventListener('keydown',e=>{if(e.target!==card)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}if(e.key==='Escape'){pinned=false;hovered=false;sync();}});sync();
   return card;
  }));
  if (!visibleProjects.length) {
@@ -60,7 +87,7 @@ function renderProjects(region = projectRegion) {
  }
 }
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});renderProjects(b.dataset.region)}));sectorFilter.addEventListener('change',()=>{projectSector=sectorFilter.value;renderProjects()});renderProjects();
-const tabs=document.getElementById('vendor-tabs'),names=document.getElementById('vendor-names');let selectedVendor='Networking';function selectVendor(k){selectedVendor=k;for(const b of tabs.children){b.textContent=tr(b.dataset.vendor);const chosen=b.dataset.vendor===k;b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen))}names.replaceChildren(...vendorData[k].map(n=>{const e=document.createElement('div');e.textContent=n;return e}))}Object.keys(vendorData).forEach(k=>{const b=document.createElement('button');b.dataset.vendor=k;b.textContent=tr(k);b.addEventListener('click',()=>selectVendor(k));tabs.append(b)});selectVendor('Networking');
+const tabs=document.getElementById('vendor-tabs'),names=document.getElementById('vendor-names');let selectedVendor='Networking';function selectVendor(k){selectedVendor=k;for(const b of tabs.children){b.textContent=tr(b.dataset.vendor);const chosen=b.dataset.vendor===k;b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen))}names.replaceChildren(...vendorData[k].map(n=>{const e=document.createElement('div');e.className='vendor-logo-card';if(typeof brandAssets!=='undefined'&&brandAssets[n]){const img=document.createElement('img');img.src='vendor/brands/'+brandAssets[n]+(brandAssets[n].endsWith('.png')?'':'.svg');img.alt='';img.loading='lazy';e.append(img)}const name=document.createElement('span');name.textContent=n;e.append(name);return e}))}Object.keys(vendorData).forEach(k=>{const b=document.createElement('button');b.dataset.vendor=k;b.textContent=tr(k);b.addEventListener('click',()=>selectVendor(k));tabs.append(b)});selectVendor('Networking');
 const f=n=>Math.round(n).toLocaleString('en-US');const qty=document.getElementById('qty'),cost=document.getElementById('cost'),margin=document.getElementById('margin');function calculate(){const q=+qty.value,c=+cost.value,m=+margin.value,loss=q*c,sales=loss/(m/100);document.getElementById('q-out').textContent=f(q);document.getElementById('c-out').textContent=f(c)+' '+tr('SAR');document.getElementById('m-out').textContent=m+'%';for(const [id,val] of [['loss',loss],['sales',sales]]){const el=document.getElementById(id),small=document.createElement('small');small.textContent=tr('SAR');el.replaceChildren(document.createTextNode(f(val)+' '),small)}document.getElementById('lossbar').style.width=m+'%';document.getElementById('salesbar').style.width='100%'}[qty,cost,margin].forEach(e=>e.addEventListener('input',calculate));calculate();
 const systems={cctv:['CCTV','SURVEILLANCE DESIGN','Coverage is a design decision.','Define the visual task, then evaluate scene geometry, optics, recording and network capacity.',['Field of view','Optical task','Retention'],'#72e6d2'],network:['ICT / FIBER','NETWORK ENGINEERING','Capacity must be planned.','Consider topology, traffic, optical links, port allocation and failure domains before selecting the equipment.',['Bandwidth','Fiber links','Redundancy'],'#83b9ff'],access:['ACCESS CONTROL','IDENTITY & ACCESS','Controlled movement.','Coordinate readers, door interfaces, power and permitted access with the building requirements.',['Door schedule','Interfaces','Power'],'#edc980'],fire:['FIRE ALARM','LIFE SAFETY SYSTEMS','Design against the brief.','Coordinate the required alarm system with applicable project specifications and specialist review. This demonstration is not a fire-safety design.',['Device layouts','Cause & effect','Approval'],'#ff9b82'],home:['AUTOMATION','SMART BUILDINGS & HOMES','One coordinated experience.','Translate user requirements into connected lighting, comfort and room-control scenarios.',['Lighting','GRMS','User scenarios'],'#c0e879']};let mode='cctv';
 function setSystem(next){mode=next;const s=systems[mode];document.querySelectorAll('[data-system]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.system===mode)));document.getElementById('mode-label').textContent=tr(s[0]);document.getElementById('system-label').textContent=tr(s[1]);document.getElementById('system-title').textContent=tr(s[2]);document.getElementById('system-text').textContent=tr(s[3]);document.getElementById('system-checks').replaceChildren(...s[4].map(v=>{const span=document.createElement('span');span.textContent=tr(v);return span}));for(const c of scenes)c.dirty=true;scheduleScenes()}

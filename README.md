@@ -45,3 +45,16 @@ Career periods and roles are presented without employer names. Case studies desc
 ### LITARDHA | لِتَرْضَىٰ
 
 The digital studio displays the three supplied visual identity artworks (emerald, ivory and moonlight) in equal-sized frames, with their original proportions preserved. Their full-size views are linked directly; the single recitation player and bilingual navigation are retained. Legacy product hash links redirect internally to the new identity. Run `node tools/check_litardha.cjs` to verify the artwork, bilingual identity and shared audio behavior.
+ 
+## V18 Release — Cyber Luxury
+
+- GitHub Pages serves the official portfolio from the repository root. Preserve the permanent public URL and all published deep links.
+- Interactive circuit background with full/reduced effects; light and dark appearance; English and Arabic.
+- Project gallery: stable 3D card rotation, direct project details and shareable links. Update `release18-data.js` alongside `portfolio-data.js` when adding or changing cases.
+- Technology rail: 65 local brand marks, with source information under `vendor/brands/`. Marks identify technologies and do not imply personal endorsements.
+- Engineering models: illustrative network topology, camera geometry and optical loss. Existing toolkit calculations remain preliminary estimates.
+- Search: keyboard shortcut Ctrl/Cmd + K, project details, disciplines, credentials and pages. No visitor tracking.
+- Keep client identities, project drawings and confidential commercial data outside the public portfolio.
+- CV and journey film retained.
+
+Run `python tools/check_site.py`, `node tools/check_profile.cjs` and `node tools/check_litardha.cjs` before release.
