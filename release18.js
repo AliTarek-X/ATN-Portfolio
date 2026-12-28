@@ -34,7 +34,7 @@ $('case-share').addEventListener('click',async()=>{
  const url=new URL(location.href);url.hash='projects';url.searchParams.set('project',String(currentCase));
  try{await navigator.clipboard.writeText(url.href);$('case-feedback').textContent=t('Link copied')}catch{window.prompt(t('Copy this link'),url.href)}
 });
-const sections=[['Home','home'],['Professional profile','profile'],['Career journey','career-journey'],['Engineering perspective','engineering-perspective'],['Engineering notes','insights'],['Selected projects','projects'],['Selected case studies','case-studies'],['Smart home','smart-home'],['Engineering lab','eng-lab'],['Engineering intelligence','showcase'],['Engineering toolkit','tools'],['Commercial engineering','commercial'],['Technology ecosystem','vendors'],['Credentials','credentials'],['Digital Studio','digital'],['Qarar','qarar'],['LITARDHA','litardha'],['Contact','contact'],['Download CV (PDF)','cv'],['Watch my journey','film']];
+const sections=[['Home','home'],['Professional profile','profile'],['Career journey','career-journey'],['Engineering perspective','engineering-perspective'],['Engineering notes','insights'],['Selected projects','projects'],['Selected case studies','case-studies'],['Smart home','smart-home'],['Engineering lab','eng-lab'],['Engineering intelligence','showcase'],['Engineering toolkit','tools'],['CCTV storage','tool-cctv'],['PoE budget','tool-poe'],['Fiber budget','tool-fiber'],['RAID capacity','tool-raid'],['UPS estimate','tool-ups'],['IPv4 subnet','tool-ip'],['Rack planner','tool-rack'],['Value engineering','commercial'],['Commercial engineering','commercial'],['Technology ecosystem','vendors'],['Credentials','credentials'],['Digital Studio','digital'],['Qarar','qarar'],['LITARDHA','litardha'],['Contact','contact'],['Download CV (PDF)','cv'],['Watch my journey','film']];
 const normalize=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').trim();
 function allEntries(){
  const base=sections.map(([name,id])=>({name,kind:'Section',id,match:name+' '+t(name)}));
@@ -63,7 +63,7 @@ search.addEventListener('close',()=>{if(searchOpener?.isConnected)searchOpener.f
 document.addEventListener('site:language',()=>{input.placeholder=t('Search…');updateEffect();if(search.open)drawResults();if(caseDialog.open)fillCase()});input.placeholder=t('Search…');
 const shared=new URL(location.href).searchParams.get('project');if(shared!==null&&/^\d+$/.test(shared)&&projectData[+shared]){location.hash='projects';setTimeout(()=>window.atnOpenCase(+shared),180)}
 /* Preserve narrative content; one fully readable chapter at a time. */
-const chapters=[...document.querySelectorAll('.career-entry')];for(const chapter of chapters)chapter.addEventListener('toggle',()=>{if(chapter.open)for(const other of chapters)if(other!==chapter)other.open=false});
+
 /* Interactive engineering examples. */
 const cv=$('showcase-canvas'),ctx=cv.getContext('2d'),controls=$('showcase-controls');
 const state={mode:'network',network:'fiber',angle:80,distance:25,length:2.5,attenuation:.35,connections:1};
@@ -106,5 +106,5 @@ function renderControls(){
 function updateResult(){const r=$('model-result');if(r)r.textContent=state.mode==='coverage'?fmt(2*state.distance*Math.tan(state.angle*Math.PI/360),2)+' m':fmt(state.length*state.attenuation+state.connections,2)+' dB'}
 for(const b of document.querySelectorAll('[data-demo]'))b.addEventListener('click',()=>{state.mode=b.dataset.demo;for(const x of document.querySelectorAll('[data-demo]'))x.setAttribute('aria-pressed',String(x===b));renderControls()});
 new ResizeObserver(draw).observe(cv);document.addEventListener('site:language',renderControls);
-$('showcase').querySelector('[data-stat=projects]').textContent=projectData.length;$('showcase').querySelector('[data-stat=brands]').textContent=Object.values(vendorData).flat().length;renderControls();
+renderControls();
 })();

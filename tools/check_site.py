@@ -32,7 +32,7 @@ for reference in doc.references:
     if reference.startswith('#'):
         assert reference[1:] in doc.ids, reference
     elif not reference.startswith(('https:', 'http:', 'mailto:', 'tel:', 'data:')):
-        assert (ROOT / reference.split('?')[0]).is_file(), reference
+        assert (ROOT / reference.split('#')[0].split('?')[0]).is_file(), reference
 for stylesheet in ROOT.glob('*.css'):
     for reference in re.findall(r'url\(["\']?([^)"\']+)', stylesheet.read_text(encoding='utf-8')):
         if not reference.startswith(('data:', 'https:', 'http:', '#')):

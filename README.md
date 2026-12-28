@@ -19,7 +19,7 @@ Open http://localhost:8000. GitHub Pages serves the same files from the reposito
 | `index.html` | Page structure, portfolio copy, links and accessible controls |
 | `portfolio-data.js` | Project records and vendor groups |
 | `i18n.js` | English/Arabic dictionary and language switching |
-| `app.js` | Navigation, project filtering, vendor selection, engineering canvas, tender calculator and Quran audio |
+| `app.js` | Navigation, project filtering, vendor selection, engineering canvas and Quran audio |
 | `motion.js` | Ambient animation |
 | `smart-home.js` | Interactive room controls, scenes and simulated automation |
 | `qarar.js` | Qarar interface concept |
@@ -58,3 +58,29 @@ The digital studio displays the three supplied visual identity artworks (emerald
 - CV and journey film retained.
 
 Run `python tools/check_site.py`, `node tools/check_profile.cjs` and `node tools/check_litardha.cjs` before release.
+
+## V19 Signature Experience — private review
+
+Baseline: official main commit `c57970875de5974e4de2f463e4b7412191ec8cd9` (151 Git blobs checked against the GitHub tree, zero mismatches). This directory is a private V19 preview, not the GitHub Pages production release. No production branch changes are authorized before Ali's review.
+
+- `release19.css`, `release19.js`, `release19-text.js`: responsive navigation, contact, local time, QR/vCard, optional map/location, improved tools UI.
+- `engineering-math.js`, `release19-tools.js`: seven standalone calculators plus practical TCO comparison, local opt-in settings and CSV output. Vendor documentation is linked per brand. Planning bitrate assumptions are explicitly separate from measured/vendor data; no proprietary storage-saving percentage is assumed.
+- `journey/`: ten chapters, 168 seconds, decoded image preloading and opacity transitions with no animated document scrolling; original project score extended via crossfade.
+- `manifest.webmanifest`, `sw.js`: scoped static cache, network-first navigation, cache local assets only, no external tiles or audio ranges. Revise the cache/version when deploying a new release.
+- Leaflet 1.9.4 is vendored with its license. OpenStreetMap attribution is visible and tiles load only on request, according to https://operations.osmfoundation.org/policies/tiles/. Geolocation is opt-in, rounded locally, not persisted.
+- Preview uses `noindex,nofollow` and the original canonical link. Revisit robots metadata and service-worker version before an approved production release.
+
+Validation: `python tools/check_site.py`, `node tools/check_profile.cjs`, `node tools/check_litardha.cjs`, `node tools/check_v19.cjs`.
+
+### V19.1 Signature Refinement
+- V19 core content and visual identity retained; seven engineering destinations, seven calculator destinations and primary pages have independent static URL entrypoints. They share one underlying DOM/controller shell to retain filters, language, theme and interactive features; navigation reveals a single page at a time. Legacy hashes and aliases continue to resolve.
+- Profile: full editorial timeline (no hidden mandatory career text), high-contrast day palette and refined portrait/card hierarchy. CV is available in the profile.
+- Contact: automatic Leaflet map on entry, Cairo/Jeddah markers, local device time and floating contact menu. Location optional; no new location data retained.
+- Calculators: overview catalog with focused route per calculator, compact fields and sticky results on wide screens; formulas and official vendor links collapsed but accessible, estimation cautions still visible.
+- Film: audio currentTime is master timeline; visual-only fallback if audio cannot play. Buffering stops visual progression; chapter seek and pause/resume use the same timeline. Existing score retained. All image assets preloaded before play (bounded waiting).
+
+### V19.2 Simplicity & Accessibility
+- Profile career credentials occupy a two-column full-width row (one column on small screens), with explicit contrast and no clipped text.
+- Engineering overview contains projects and case studies; specialty views share the engineering URL and visible navigation. Old entry URLs remain functional. Tools is a separate principal destination with direct calculator switching.
+- Shared bilingual footer provides direct links to 29 destinations including all calculators, profile/CV, film, engineering areas, digital products and contact. Floating contact menu uses labeled pictograms.
+- Cache revision 19.2.3. Production repository is not part of this private preview.

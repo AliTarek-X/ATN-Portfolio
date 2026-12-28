@@ -7,7 +7,7 @@ const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: re
 if(!ctx)return;
 let w=0,h=0,dpr=1,paths=[],nodes=[],base,baseContext,frame=0,last=0,clock=0,enabled=true;
 let freezeUntil=0;document.addEventListener('atn:flip',()=>{freezeUntil=performance.now()+450;});
-const quiet=()=>reduce.matches||doc.dataset.effects==='reduced';
+const quiet=()=>reduce.matches||doc.dataset.effects==='reduced'||(!fine.matches&&navigator.hardwareConcurrency<=4);
 let pointer={x:-900,y:-900,tx:-900,ty:-900,active:false},dark=doc.dataset.theme==='dark';
 let seed=8107;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -166,22 +166,9 @@ for(const rail of document.querySelectorAll('[data-brand-carousel]')){
    if(visible&&!document.hidden&&!hover&&!focused&&!paused&&!pointerDown&&!reduced.matches&&document.documentElement.dataset.effects!=='reduced'&&Date.now()>ignoreUntil){
      const max=maximum();if(max>0){autoPosition+=dir*dt*.033;if(autoPosition>=max){autoPosition=max;dir=-1;ignoreUntil=Date.now()+850}if(autoPosition<=0){autoPosition=0;dir=1;ignoreUntil=Date.now()+850}track.scrollLeft=autoPosition;}
    }
-   requestAnimationFrame(tick);
+   if(visible&&!document.hidden&&!paused)requestAnimationFrame(tick);else setTimeout(()=>requestAnimationFrame(tick),350);
  }
  requestAnimationFrame(tick);changePause();update();
  document.addEventListener('site:language',()=>{for(let i=0;i<tiles.length;i++){tiles[i].querySelector('.brand-category').textContent=t(sorted[i].category);tiles[i].setAttribute('aria-label',sorted[i].name+' — '+t(sorted[i].category))}if(active){selected.querySelector('strong').textContent=active.name;selected.querySelector('span').textContent=t(specialty[active.name]||active.category)}changePause()});
 }
-})();
-/* Client-side engineering estimates with constraint checks. */
-(()=>{
-const area=document.querySelector('#tools');if(!area)return;
-const t=s=>window.siteI18n?.t(s)||s;
-const read=k=>{const e=area.querySelector('[data-tool="'+k+'"]');return e&&e.value.trim()!==''&&e.validity.valid?Number(e.value):NaN};
-const nfmt=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
-function calc(){
- const pn=read('poe-n'),pw=read('poe-w'),pr=read('poe-r'),cn=read('cam-n'),cb=read('cam-b'),cd=read('cam-d'),fk=read('fib-k'),fa=read('fib-a'),fc=read('fib-c');
- const vals={poe: [Math.ceil(pn*pw*(1+pr/100)),0,' W'],cam:[cn*cb*86400*cd/8/1e6,2,' TB'],fib:[fk*fa+fc,2,' dB']};
- for(const [k,[value,d,u]] of Object.entries(vals)){area.querySelector('[data-result="'+k+'"]').textContent=Number.isFinite(value)?nfmt(value,d)+u:t('Enter valid values')}
-}
-area.addEventListener('input',calc);document.addEventListener('site:language',calc);calc();
 })();

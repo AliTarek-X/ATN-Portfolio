@@ -3,7 +3,7 @@
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
 const scenes=$$('.scene'), nav=$$('.chapters button'), music=$('#score'), power=$('#commissioning'), journey=$('#journey');
 document.documentElement.classList.add('js');
-const T=[0,8,24,40,56,66.6667,77.3333,90.6667,109.3333,117.3333], end=T.at(-1), LAST=scenes.length-1;
+const T=[0,9,27,48,69,83,99,116,138,155,168], end=T.at(-1), LAST=scenes.length-1;
 const dict={
  "ar": {
   "skip": "اقرأ القصة",
@@ -144,171 +144,101 @@ const dict={
   "nav8": "To be continued"
  }
 };
-let lang='ar', active=0, mode='manual', filmTime=0, startedAt=0, startTime=0, animation=0, scheduled=0, enabled=false, soundChoice=null, audioDenied=false, booted=false, bootTimers=[], position=[], previousY=0, seeking=false, deferredSeek=null, musicRequest=0, manualBlock=false;
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-const clamp=(x,min,max)=>Math.max(min,Math.min(max,x)), ease=x=>x*x*(3-2*x);
-Object.assign(dict.ar,{'portfolio-back':'العودة للبورتفوليو','portfolio-engineering':'استكشف الخبرات الهندسية','portfolio-profile':'النبذة المهنية'});
-Object.assign(dict.en,{'portfolio-back':'Back to portfolio','portfolio-engineering':'Explore engineering','portfolio-profile':'Professional profile'});
-const word=k=>dict[lang][k]||k;
-const sec=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+// V19 — more complete narrative, no scrolling animation during automatic playback.
+for(const lang of ['en','ar']){const d=dict[lang];for(const key of ['kicker','title','body','beat'])d['ch9-'+key]=d['ch8-'+key];d.nav9=d.nav8}
+Object.assign(dict.en,{
+ 'ch1-body':'I began in technical support, helping field technicians resolve ELV issues remotely and on site, while supporting the company’s internal IT. Then a major project needed someone to take responsibility.',
+ 'ch1-beat':'I stepped forward. Drawings, consultant meetings, site coordination, inventory and the progress of the technicians became part of my daily responsibility.',
+ 'ch2-body':'In the summer heat, I moved between AutoCAD and an active construction site, coordinating underground routes, conduits, data and fiber cabling, and first, second and third fix work.',
+ 'ch2-beat':'I worked alongside the technicians when necessary. Every drawing had to become something tangible, and every technical decision had to survive the realities of the site.',
+ 'ch3-body':'The main rack was powered on. Fiber links lit up across the site, PoE indicators came alive, and surveillance screens filled with live images, one after another.',
+ 'ch3-beat':'Access control, wireless and audio systems came online; fire alarm testing was completed. The work was no longer a drawing or a schedule. It was a functioning system.',
+ 'ch6-body':'In Saudi Arabia I took a technical pre-sales role. A blank drawing or a project requirement became the starting point for a coordinated solution rather than a problem waiting to be solved on site.',
+ 'ch6-beat':'Field experience now informed the choices I made before procurement: coverage, topology, capacity, compatibility and the practical conditions for a successful installation.',
+ 'ch7-body':'As the sole pre-sales engineer in my team, I work across design concepts, technical submissions, device selection, coverage maps, bills of quantities and pricing.',
+ 'ch7-beat':'I coordinate with manufacturers, suppliers and consultants, respond to technical comments and develop viable alternatives. Every submission connects engineering judgment with the commercial requirements.',
+ 'ch8-kicker':'An independent parallel practice','ch8-title':'Beyond the boundaries<br>of one discipline.',
+ 'ch8-body':'Alongside my engineering role, I develop independent digital products, turning practical needs into software and interactive tools.',
+ 'ch8-beat':'Engineering teaches me to understand the problem. Software gives me another way to solve it. The ambition is to keep building.',
+ 'nav8':'Digital practice','portfolio-back':'Back to portfolio','portfolio-engineering':'Explore engineering','portfolio-profile':'Professional profile','prev':'Previous chapter','next':'Next chapter','fullscreen':'Fullscreen','seek':'Film progress'
+});
+Object.assign(dict.ar,{
+ 'ch1-body':'بدأت في الدعم الفني؛ أساعد الفنيين عن بُعد وفي المواقع في حل مشكلات التيار الخفيف، وأتولى دعم تقنية المعلومات داخل الشركة. ثم جاء مشروع كبير يحتاج من يتحمّل المسؤولية.',
+ 'ch1-beat':'قبلت التحدي. أصبحت الرسومات واجتماعات الاستشاريين والتنسيق الميداني والمخزون ومتابعة الفنيين جزءًا من مسؤوليتي اليومية.',
+ 'ch2-body':'في حرارة الصيف، تنقلت بين الأوتوكاد وموقع تحت الإنشاء. نسّقت مسارات الحفر والمواسير وكابلات الداتا والفايبر، ومراحل التأسيس والتركيب والتشغيل.',
+ 'ch2-beat':'عملت بجانب الفنيين حين لزم الأمر. كل رسمة كان عليها أن تتحول إلى واقع، وكل قرار هندسي كان عليه أن يواجه ظروف الموقع.',
+ 'ch3-body':'وصلت الكهرباء إلى الراك الرئيسي. أضاءت وصلات الفايبر تباعًا، وبدأت مؤشرات PoE تنبض، وظهرت صور الكاميرات على الشاشات واحدة تلو الأخرى.',
+ 'ch3-beat':'بدأت أنظمة الدخول والشبكات اللاسلكية والصوت في العمل، واكتملت اختبارات إنذار الحريق. لم يعد العمل رسمًا أو جدولًا زمنيًا؛ أصبح منظومة تعمل.',
+ 'ch6-body':'في السعودية انتقلت إلى هندسة ما قبل البيع. أصبحت المخططات الفارغة ومتطلبات المشاريع نقطة بداية لحلول متكاملة، بدلًا من انتظار المشكلات في الموقع.',
+ 'ch6-beat':'أصبحت خبرة التنفيذ حاضرة قبل التوريد، في التغطيات وهندسة الشبكات والسعات والتوافق وظروف التركيب الفعلية.',
+ 'ch7-body':'بصفتي المسؤول الوحيد عن هندسة ما قبل البيع في فريقي، أعمل على التصاميم المفاهيمية والتقديمات الفنية واختيار الأجهزة والتغطيات والكميات والتسعير.',
+ 'ch7-beat':'أنسّق مع المصنّعين والمورّدين والاستشاريين، وأتعامل مع الملاحظات الفنية، وأطوّر البدائل المناسبة. كل تقديم يربط الحكم الهندسي بمتطلبات المشروع التجارية.',
+ 'ch8-kicker':'مسار موازٍ مستقل','ch8-title':'لا أتوقف عند<br>حدود التخصص.',
+ 'ch8-body':'إلى جانب دوري الهندسي، أطوّر منتجات رقمية مستقلة وأحوّل احتياجات العمل إلى تطبيقات وأدوات تفاعلية.',
+ 'ch8-beat':'الهندسة تعلّمني فهم المشكلة. والبرمجة تمنحني وسيلة أخرى لحلها. والطموح أن أستمر في البناء.',
+ 'nav8':'المسار الرقمي','portfolio-back':'العودة للبورتفوليو','portfolio-engineering':'استكشف الخبرات الهندسية','portfolio-profile':'النبذة المهنية','prev':'الفصل السابق','next':'الفصل التالي','fullscreen':'ملء الشاشة','seek':'تقدم الفيلم'
+});
+let lang='en',active=0,mode='manual',filmTime=0,startedAt=0,startTime=0,timer=0,enabled=false,soundChoice=null,bootTimers=[],booted=false,leaveTimer=0,scrollFrame=0,ignoreScroll=false,loadedAudio=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),sec=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'),word=k=>dict[lang][k]||k;
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x)),seekbar=$('#film-seek');
+const decoded=new Map();let clockMode='idle',audioGeneration=0,lastPaint=-1,manualBoot=true;
+function preload(i){if(i<0||i>LAST)return Promise.resolve();if(decoded.has(i))return decoded.get(i);const val=scenes[i].style.getPropertyValue('--photo').match(/url\(['"]?(.*?)['"]?\)/);if(!val)return Promise.resolve();const im=new Image();im.src=val[1];const ready=im.decode?im.decode().catch(()=>{}):Promise.resolve();decoded.set(i,ready);return ready}
+const startButton=$('#startFilm');startButton.disabled=true;Promise.race([Promise.allSettled(scenes.map((_,i)=>preload(i))),new Promise(r=>setTimeout(r,6500))]).then(()=>{startButton.disabled=false});
 for(let i=0;i<12;i++)$('#lights').append(document.createElement('i'));
-const leds=$$('#lights i');
 function chapterAt(t){let i=0;while(i<LAST&&t>=T[i+1])i++;return i}
-function updateUI(){
- const filmMode=mode==='auto'||mode==='paused';
- document.body.classList.toggle('film-mode',filmMode);
- const local=filmTime-T[active], span=T[active+1]-T[active];
- scenes[active].classList.toggle('reveal-beat',!filmMode||local>=Math.min(6,span*.40));
- $('#chapter-label').textContent=word('nav'+active);
- $('#mode-label').textContent=word(mode);
- $('#play').setAttribute('aria-pressed',String(mode==='auto'));
- $('#play').setAttribute('aria-label',word(mode==='auto'?'pause':'play'));
- $('#sound').setAttribute('aria-pressed',String(enabled));
- $('#sound-label').textContent=word(enabled?'on':audioDenied?'soundFail':'off');
- $('#sound').setAttribute('aria-label',word(enabled?'on':'off'));
- $('#boot-label').textContent=word(booted?'online':'booting');
- $('#time').textContent=sec(clamp(filmTime,0,end))+' / '+sec(end);
- $('#progress').style.width=(clamp(filmTime/end,0,1)*100)+'%';
+function updateUI(){const filmMode=mode==='auto'||mode==='paused'||mode==='finished';document.body.classList.toggle('film-mode',filmMode);
+ $('#chapter-label').textContent=word('nav'+active);$('#mode-label').textContent=mode==='auto'&&clockMode==='waiting'?(lang==='ar'?'جارٍ التحميل…':'Buffering…'):word(mode);$('#play').setAttribute('aria-pressed',String(mode==='auto'));$('#play').setAttribute('aria-label',word(mode==='auto'?'pause':'play'));
+ $('#sound').setAttribute('aria-pressed',String(enabled));$('#sound-label').textContent=word(enabled?'on':'off');$('#sound').setAttribute('aria-label',word(enabled?'on':'off'));$('#boot-label').textContent=word(booted?'online':'booting');
+ $('#time').textContent=sec(filmTime)+' / '+sec(end);seekbar.value=filmTime;seekbar.setAttribute('aria-valuetext',sec(filmTime)+' / '+sec(end));
+ $('#film-prev').disabled=active===0;$('#film-next').disabled=active===LAST;scenes[active].classList.toggle('reveal-beat',!filmMode||filmTime-T[active]>=Math.min(4,(T[active+1]-T[active])*.24));
 }
-function transcript(){
- const full=$('#full-story');full.replaceChildren();
- for(let i=1;i<=LAST;i++){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),b=document.createElement('p');h.textContent=word('ch'+i+'-kicker');p.textContent=word('ch'+i+'-body');b.textContent=word('ch'+i+'-beat');a.append(h,p,b);full.append(a)}
- const p=document.createElement('p');p.textContent=word('closing');full.append(p);
- $('#readStory').textContent=word(full.hidden?'read':'close');
+function setLanguage(value){lang=value;try{localStorage.setItem('atn.language',lang)}catch{}document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$$('[data-i]').forEach(e=>{if(e.dataset.i!=='read')e.innerHTML=word(e.dataset.i)});$('#lang').textContent=lang==='ar'?'EN':'عربي';$('#lang').setAttribute('aria-label',lang==='ar'?'Switch to English':'التبديل إلى العربية');nav.forEach((b,i)=>b.setAttribute('aria-label',word('nav'+i)));$('#film-prev').setAttribute('aria-label',word('prev'));$('#film-next').setAttribute('aria-label',word('next'));$('#film-full').setAttribute('aria-label',word('fullscreen'));seekbar.setAttribute('aria-label',word('seek'));transcript();updateUI()}
+function transcript(){const full=$('#full-story');full.replaceChildren();for(let i=1;i<=LAST;i++){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),b=document.createElement('p');h.textContent=word('ch'+i+'-kicker');p.textContent=word('ch'+i+'-body');b.textContent=word('ch'+i+'-beat');a.append(h,p,b);full.append(a)}$('#readStory').textContent=word(full.hidden?'read':'close')}
+function boot(){bootTimers.forEach(clearTimeout);bootTimers=[];booted=false;power.classList.remove('booting','boot-finished');const leds=$$('#lights i');leds.forEach(e=>e.classList.remove('on'));power.classList.add('booting');leds.forEach((e,i)=>bootTimers.push(setTimeout(()=>e.classList.add('on'),reduced.matches?0:100+i*120)));bootTimers.push(setTimeout(()=>{booted=true;power.classList.add('boot-finished');updateUI()},reduced.matches?0:1700))}
+function audioSeek(t){try{music.currentTime=Number.isFinite(music.duration)?clamp(t,0,Math.max(0,music.duration-.035)):Math.max(0,t)}catch{}}
+function haltAudio(){music.pause()}
+function fallbackClock(){if(mode!=='auto')return;startTime=filmTime;startedAt=performance.now();clockMode='fallback';enabled=false;music.muted=true;updateUI()}
+function playAudio(sync=false){if(sync)audioSeek(filmTime);music.volume=.8;music.muted=!enabled;
+ if(mode==='auto'){
+  const generation=++audioGeneration;clockMode='waiting';music.play().then(()=>{if(generation!==audioGeneration||mode!=='auto')return;clockMode='audio';tick()}).catch(()=>{if(generation===audioGeneration)fallbackClock()});
+ }else if(enabled&&mode==='manual'){music.play().catch(()=>{enabled=false;updateUI()})}
 }
-function setLanguage(value){
- lang=value;try{localStorage.setItem('atn.language',lang)}catch{}document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- $$('[data-i]').forEach(e=>{if(e.dataset.i!=='read')e.innerHTML=word(e.dataset.i)});
- $('#lang').textContent=lang==='ar'?'EN':'عربي';$('#lang').setAttribute('aria-label',lang==='ar'?'Switch to English':'التبديل إلى العربية');
- nav.forEach((button,i)=>button.setAttribute('aria-label',word('nav'+i)));
- transcript();updateUI();measure();schedule();
+music.addEventListener('loadedmetadata',()=>{if(mode==='auto'&&clockMode==='waiting')audioSeek(filmTime)});
+music.addEventListener('waiting',()=>{if(mode==='auto'&&clockMode==='audio'){clockMode='waiting';updateUI()}});
+music.addEventListener('playing',()=>{if(mode==='auto'&&clockMode==='waiting'){clockMode='audio';tick()}});
+music.addEventListener('error',()=>{enabled=false;if(mode==='auto')fallbackClock();else updateUI()});
+music.addEventListener('ended',()=>{if(mode==='auto'){filmTime=end;finishFilm()}});
+function activate(i,transition=true){i=clamp(i,0,LAST);if(i===active){preload(i+1);return}const old=active;clearTimeout(leaveTimer);scenes.forEach(s=>s.classList.remove('leaving'));if(transition&&!reduced.matches&&mode!=='manual'){scenes[old].classList.add('leaving');leaveTimer=setTimeout(()=>scenes[old].classList.remove('leaving'),760)}
+ scenes[old].classList.remove('active');active=i;scenes[i].classList.add('active');scenes[i].classList.remove('reveal-beat');scenes[i].scrollTop=0;nav.forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));if(i===3&&mode==='manual')boot();preload(i+1);preload(i+2);updateUI()}
+function manualGo(i,behavior='smooth'){audioGeneration++;stopTimer();mode='manual';haltAudio();document.body.classList.remove('film-mode','past-journey');activate(i,false);filmTime=T[active];updateUI();ignoreScroll=true;scenes[active].scrollIntoView({behavior:reduced.matches?'instant':behavior,block:'start'});setTimeout(()=>ignoreScroll=false,behavior==='instant'?50:650)}
+function stopTimer(){clearInterval(timer);timer=0}
+function finishFilm(){filmTime=end;activate(LAST,false);mode='finished';stopTimer();haltAudio();updateUI()}
+function syncBoot(){if(active!==3)return;const elapsed=Math.max(0,filmTime-T[3]);booted=elapsed>=1.7;power.classList.toggle('booting',!booted);power.classList.toggle('boot-finished',booted);$$('#lights i').forEach((el,i)=>el.classList.toggle('on',reduced.matches||elapsed>=.10+i*.12))}
+function tick(){if(mode!=='auto')return;
+ // The audio element is the master clock. Its time stops naturally on buffering and seeking.
+ if(clockMode==='audio'){filmTime=clamp(music.currentTime,0,end)}
+ else if(clockMode==='fallback'){filmTime=clamp(startTime+(performance.now()-startedAt)/1000,0,end)}
+ else return;
+ activate(chapterAt(filmTime));syncBoot();updateUI();if(filmTime>=end-.03)finishFilm()
 }
-$('#lang').addEventListener('click',()=>setLanguage(lang==='ar'?'en':'ar'));
+function startFilm(from=0,withSound=true){stopTimer();bootTimers.forEach(clearTimeout);bootTimers=[];filmTime=clamp(from,0,end-.04);startTime=filmTime;startedAt=performance.now();mode='auto';clockMode='waiting';document.body.classList.remove('past-journey');document.body.classList.add('film-mode');activate(chapterAt(filmTime),false);if(withSound&&soundChoice!==false)enabled=true;syncBoot();playAudio(true);updateUI();timer=setInterval(tick,80)}
+function pauseFilm(){if(mode!=='auto')return;if(clockMode==='audio')filmTime=clamp(music.currentTime,0,end);audioGeneration++;stopTimer();mode='paused';haltAudio();updateUI()}
+$('#lang').addEventListener('click',()=>setLanguage(lang==='ar'?'en':'ar'));$('#sound').addEventListener('click',()=>{enabled=!enabled;soundChoice=enabled;music.muted=!enabled;if(mode==='auto'){if(clockMode==='fallback'&&enabled)playAudio(true)}else if(mode==='manual'){if(enabled)playAudio(true);else haltAudio()}updateUI()});
 $('#readStory').addEventListener('click',()=>{const f=$('#full-story');f.hidden=!f.hidden;$('#readStory').setAttribute('aria-expanded',String(!f.hidden));transcript()});
-function measure(){position=scenes.map(e=>window.scrollY+e.getBoundingClientRect().top);}
-function clearBoot(){
- bootTimers.forEach(clearTimeout);bootTimers=[];booted=false;power.classList.remove('booting','boot-finished');leds.forEach(e=>e.classList.remove('on'));updateUI();
-}
-function boot(){
- clearBoot();if(reduced.matches){leds.forEach(e=>e.classList.add('on'));power.classList.add('booting','boot-finished');booted=true;updateUI();return}
- void power.offsetWidth;power.classList.add('booting');
- leds.forEach((e,i)=>bootTimers.push(setTimeout(()=>e.classList.add('on'),150+i*140)));
- bootTimers.push(setTimeout(()=>{booted=true;power.classList.add('boot-finished');updateUI()},2180));
-}
-function seek(t){
- const x=clamp(t,0,end-.15);
- if(music.readyState<1){deferredSeek=x;return;}
- try{music.currentTime=x;deferredSeek=null}catch{deferredSeek=x}
-}
-music.addEventListener('loadedmetadata',()=>{if(deferredSeek!==null)seek(deferredSeek)});
-function playAudio(){
- if(!enabled)return;
- const req=++musicRequest;
- music.play().catch(()=>{if(req!==musicRequest)return;audioDenied=true;enabled=false;updateUI()});
-}
-function haltAudio(){musicRequest++;music.pause()}
-function setSound(value, fromGesture=false){
- enabled=value;audioDenied=false;
- if(value){
-   if(fromGesture||music.paused){seek(mode==='auto'||mode==='paused'?filmTime:T[active]);}
-   music.volume=.84;playAudio();
- }else haltAudio();
- updateUI();
-}
-$('#sound').addEventListener('click',()=>{soundChoice=!enabled;setSound(soundChoice,true)});
-music.addEventListener('error',()=>{enabled=false;audioDenied=true;updateUI()});
-music.addEventListener('timeupdate',()=>{
- if(mode==='manual'&&enabled&&music.currentTime>=T[active+1]-.15){haltAudio();seek(T[active]);}
-});
-function setActive(i){
- if(active===i)return;
- const prior=active;active=i;
- scenes.forEach((s,j)=>{s.classList.toggle('active',j===i);s.classList.remove('reveal-beat')});
- nav.forEach((n,j)=>j===i?n.setAttribute('aria-current','step'):n.removeAttribute('aria-current'));
- if(i===3)boot();else if(prior===3)clearBoot();
- if(mode==='manual'&&enabled&&!manualBlock){seek(T[i]);playAudio()}
- updateUI();
-}
-function currentIndex(){const middle=window.scrollY+window.innerHeight*.49;let i=0;while(i<LAST&&middle>=position[i+1])i++;return i}
-function animateVisuals(i){
- if(reduced.matches)return;
- for(let j=Math.max(0,i-1);j<=Math.min(LAST,i+1);j++){const r=scenes[j].getBoundingClientRect(),part=clamp(-r.top/Math.max(1,r.height),-1,1);
- scenes[j].style.setProperty('--zoom',(1.022+Math.abs(part)*.035).toFixed(4));
- scenes[j].style.setProperty('--shift',(-part*13).toFixed(2)+'px');
- }
-}
-function updateScroll(){
- scheduled=0;
- const y=window.scrollY;const past=y>position[LAST]+scenes[LAST].offsetHeight-window.innerHeight*.30;
- document.body.classList.toggle('past-journey',past);
- if(mode!=='auto'){
-  const i=currentIndex();setActive(i);
-  if(mode==='manual'){const part=clamp((y-position[i])/Math.max(1,(position[i+1]??position[i]+scenes[i].offsetHeight)-position[i]),0,1);
-    filmTime=T[i]+part*(T[i+1]-T[i]);updateUI()}
- }
- animateVisuals(active);
- if(past&&enabled)haltAudio();
- previousY=y;
-}
-function schedule(){if(!scheduled)scheduled=requestAnimationFrame(updateScroll)}
-function viewPosition(i){return position[i]+Math.max(0,scenes[i].offsetHeight-window.innerHeight)}
-function go(i,scroll='smooth'){
- measure();window.scrollTo({top:viewPosition(clamp(i,0,LAST)),behavior:reduced.matches?'instant':scroll});
-}
-function manualControl(){
- if(mode==='auto') {
-  cancelAnimationFrame(animation);animation=0;mode='manual';manualBlock=true;
-  // Hand the film back to the viewer immediately; preserve optional music.
-  setActive(currentIndex());manualBlock=false;
-  if(enabled){seek(T[active]);playAudio()}
- }else if(mode==='paused'||mode==='finished'){mode='manual';if(enabled){seek(T[active]);playAudio()}}
- updateUI();schedule();
-}
-function frame(now){
- if(mode!=='auto')return;
- filmTime=clamp(startTime+(now-startedAt)/1000,0,end);
- const i=chapterAt(filmTime);
- let y=viewPosition(i);
- const boundary=T[i+1],transition=1.05;
- if(i<LAST&&filmTime>boundary-transition&&!reduced.matches){
-  y+=(viewPosition(i+1)-viewPosition(i))*ease(clamp((filmTime-(boundary-transition))/transition,0,1));
- }
- if(Math.abs(window.scrollY-y)>1)window.scrollTo({top:y,behavior:'instant'});
- setActive(i);animateVisuals(i);if(!reduced.matches){const f=clamp((filmTime-T[i])/(T[i+1]-T[i]),0,1);scenes[i].style.setProperty('--zoom',(1.035+f*.065).toFixed(4));scenes[i].style.setProperty('--shift',(-f*12).toFixed(2)+'px')}updateUI();
- if(filmTime>=end){mode='finished';animation=0;haltAudio();updateUI();return;}
- animation=requestAnimationFrame(frame);
-}
-function startFilm(from=0,withMusic=true){
- cancelAnimationFrame(animation);measure();filmTime=clamp(from,0,end-.01);
- startTime=filmTime;startedAt=performance.now();mode='auto';
- const i=chapterAt(filmTime);setActive(i);
- if(i===3&&filmTime<T[3]+.25)boot();
- go(i,'instant');
- if(withMusic&&soundChoice!==false){enabled=true;audioDenied=false;}
- if(enabled){seek(filmTime);music.volume=.84;playAudio()}else haltAudio();
- updateUI();animation=requestAnimationFrame(frame);
-}
-function pauseFilm(){
- if(mode!=='auto')return;cancelAnimationFrame(animation);animation=0;mode='paused';haltAudio();updateUI();
-}
-$('#startFilm').addEventListener('click',()=>startFilm(0,true));
-$('#replay').addEventListener('click',()=>startFilm(0,true));
-$('#explore').addEventListener('click',()=>{manualControl();go(1)});
-$('#play').addEventListener('click',()=>{
- if(mode==='auto')pauseFilm();else if(mode==='finished'||filmTime>=end-.1)startFilm(0,true);
- else startFilm(mode==='paused'?filmTime:T[active],true);
-});
-$('#replayBoot').addEventListener('click',()=>{if(mode==='auto')pauseFilm();boot();if(enabled){mode='manual';seek(T[3]);playAudio();updateUI()}});
-nav.forEach((button,i)=>button.addEventListener('click',()=>{manualControl();go(i)}));
-
-window.addEventListener('wheel',manualControl,{passive:true});
-window.addEventListener('touchstart',e=>{if(!e.target.closest('button,a'))manualControl()},{passive:true});
-window.addEventListener('touchmove',()=>{if(mode==='auto')manualControl()},{passive:true});
-window.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.target.closest('button,a')&&mode==='auto')manualControl()},{passive:true});
-window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)&&!e.target.closest('button,a,input'))manualControl()});
-window.addEventListener('scroll',schedule,{passive:true});
-window.addEventListener('resize',()=>{measure();schedule()},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='auto')pauseFilm();else haltAudio()}else if(mode==='manual'&&enabled&&!document.body.classList.contains('past-journey'))playAudio()});
-if(document.fonts?.ready)document.fonts.ready.then(()=>{measure();schedule()});
-let initialLanguage='en';try{if(localStorage.getItem('atn.language')==='ar')initialLanguage='ar'}catch{}measure();setLanguage(initialLanguage);schedule();
+$('#startFilm').addEventListener('click',()=>startFilm());$('#replay').addEventListener('click',()=>startFilm());$('#explore').addEventListener('click',()=>manualGo(1));
+$('#play').addEventListener('click',()=>mode==='auto'?pauseFilm():startFilm(mode==='paused'?filmTime:mode==='finished'?0:T[active]));
+$('#replayBoot').addEventListener('click',()=>{if(mode==='auto')startFilm(T[3],false);else boot()});nav.forEach((b,i)=>b.addEventListener('click',()=>mode==='auto'||mode==='paused'?startFilm(T[i],false):manualGo(i)));
+function move(step){const i=clamp(active+step,0,LAST);if(mode==='auto')startFilm(T[i],false);else if(mode==='paused'||mode==='finished'){filmTime=T[i];mode='paused';activate(i,false);audioSeek(filmTime);syncBoot();updateUI()}else manualGo(i)}
+$('#film-prev').addEventListener('click',()=>move(-1));$('#film-next').addEventListener('click',()=>move(1));
+let seekResume=false;seekbar.addEventListener('pointerdown',()=>{seekResume=mode==='auto';if(seekResume)pauseFilm()});seekbar.addEventListener('input',()=>{if(mode==='auto'){seekResume=true;pauseFilm()}filmTime=Number(seekbar.value);mode='paused';document.body.classList.add('film-mode');activate(chapterAt(filmTime),false);audioSeek(filmTime);syncBoot();updateUI()});seekbar.addEventListener('change',()=>{if(seekResume){seekResume=false;startFilm(filmTime,false)}});
+$('#film-full').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{})});
+$('#film-full').hidden=!document.fullscreenEnabled;
+window.addEventListener('scroll',()=>{if(mode!=='manual'||ignoreScroll||scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;const midpoint=innerHeight*.48;let idx=0;for(let i=0;i<scenes.length;i++)if(scenes[i].getBoundingClientRect().top<=midpoint)idx=i;activate(idx,false);const b=scenes[idx].getBoundingClientRect();filmTime=T[idx]+clamp(-b.top/Math.max(1,b.height),0,1)*(T[idx+1]-T[idx]);document.body.classList.toggle('past-journey',$('#transcript').getBoundingClientRect().top<innerHeight*.3);updateUI()})},{passive:true});
+window.addEventListener('keydown',e=>{if(e.target.closest('input,button,a'))return;if(e.key==='Escape'&&mode!=='manual')manualGo(active,'instant');if(e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}});
+let touchStart=null;journey.addEventListener('touchstart',e=>{touchStart=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});journey.addEventListener('touchend',e=>{if(!touchStart||mode==='manual')return;const dx=e.changedTouches[0].clientX-touchStart[0],dy=e.changedTouches[0].clientY-touchStart[1];if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)move(dx<0?1:-1);touchStart=null},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='auto')pauseFilm();else haltAudio()}});
+const manualBtn=document.createElement('button');manualBtn.type='button';manualBtn.id='film-manual';manualBtn.className='film-skip';manualBtn.textContent='↕';manualBtn.setAttribute('aria-label','Return to scrolling / العودة للتمرير');manualBtn.addEventListener('click',()=>manualGo(active,'instant'));$('#transport').append(manualBtn);
+document.querySelector('.skip').addEventListener('click',()=>{if(mode!=='manual')manualGo(active,'instant')});
+try{if(localStorage.getItem('atn.language')==='ar')lang='ar'}catch{}setLanguage(lang);updateUI();
+if('serviceWorker'in navigator&&window.isSecureContext)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

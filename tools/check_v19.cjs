@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),m=require('../engineering-math.js');
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' != '+b);
+const g={count:32,mbps:4,audio:0,hours:24,activity:100};
+let s=m.storage([g],30);near(s.raw,41.472);near(s.mbps,128);near(s.daily,1.3824);near(m.storage([{...g,activity:50}],30).raw,20.736);
+near(m.storage([g],30,20).required,49.7664);near(m.storage([{...g,hours:12,audio:64}],30).mbps,130.048);
+assert.throws(()=>m.storage([{...g,count:-1}],30));assert.throws(()=>m.storage([{...g,mbps:NaN}],30));
+for(const [n,l,v] of [[2,'1',12],[5,'5',48],[6,'6',48],[6,'10',36],[2,'0',24],[1,'JBOD',12]])near(m.raid(n,12,l).usable,v);
+assert.throws(()=>m.raid(3,12,'6'));assert.throws(()=>m.raid(5,12,'10'));assert.throws(()=>m.raid(3,12,'1'));
+let p=m.poe(24,15.4,20,24,370,30);near(p.required,443.52);assert.equal(p.capacity,20);assert.equal(p.switches,2);assert.equal(m.poe(24,60,20,24,370,30).switches,null);
+near(m.fiber(2,.35,4,.3,4,.1,3,-3,-20).remaining,11.7);near(m.ups(500,2,90,80,48,.9).wh,1388.888888888889);
+let ip=m.subnet('192.168.10.25',24);assert.deepEqual(ip,{network:'192.168.10.0',mask:'255.255.255.0',broadcast:'192.168.10.255',first:'192.168.10.1',last:'192.168.10.254',hosts:254});assert.equal(m.subnet('10.0.0.1',31).hosts,2);assert.equal(m.subnet('10.0.0.1',32).hosts,1);assert.equal(m.subnet('0.0.0.0',0).hosts,4294967294);assert.throws(()=>m.subnet('256.0.0.0',24));
+let t=m.tco(100,600,12000,8500,5,115000,0);near(t.tco,114500);near(t.margin,(115000-72000)/115000*100);assert.equal(m.tco(100,600,12000,8500,5,0,0).margin,null);
+assert.equal(m.rack(42,[{name:'UPS',start:1,u:3},{name:'Switch',start:42,u:1}]).free,38);assert.throws(()=>m.rack(42,[{name:'A',start:1,u:3},{name:'B',start:2,u:1}]));
+console.log('PASS V19: storage/audio/duty/reserve, 6 RAID layouts, PoE port/budget, optical, UPS, CIDR edge cases, TCO, rack collisions');

@@ -2,21 +2,41 @@
 const tr=value=>window.siteI18n.t(value);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let reduce = motionPreference.matches || document.documentElement.dataset.effects==='reduced';
-const routes=['home','profile','engineering','digital','contact'];
-const sub={'ecosystem':'home','tools':'engineering','showcase':'engineering','transformation':'home','home-practice':'home','career-journey':'profile','engineering-perspective':'profile','insights':'profile','case-studies':'engineering','projects':'engineering','eng-lab':'engineering','smart-home':'engineering','commercial':'engineering','vendors':'engineering','credentials':'engineering','digital-work':'digital','qarar':'digital','litardha':'digital','litardha-showcase':'digital'};
+const routes=['home','profile','engineering','digital','contact','smart-home','eng-lab','tools','commercial','vendors','credentials'];
+const engineeringPages=new Set(['smart-home','eng-lab','tools','commercial','vendors','credentials']);
+const toolNames=['cctv','poe','fiber','raid','ups','ip','rack'];
+const sub={'ecosystem':'home','transformation':'home','home-practice':'home','career-journey':'profile','engineering-perspective':'profile','insights':'profile','projects':'engineering','case-studies':'engineering','showcase':'eng-lab','digital-work':'digital','qarar':'digital','litardha':'digital','litardha-showcase':'digital'};
+for(const k of toolNames)sub['tool-'+k]='tools';
+const aliases={'eng-case':'projects','midad':'litardha','midad-showcase':'litardha-showcase'};
 let active='home';
 function route(initial=false){
- const requested=location.hash.slice(1)||'home',hash=({'eng-case':'projects','midad':'litardha','midad-showcase':'litardha-showcase'})[requested]||requested,target=sub[hash]||hash,page=routes.includes(target)?target:'home',changed=active!==page;
+ const file=location.pathname.split('/').pop().replace(/\.html$/,'');
+ const requested=location.hash.slice(1)||(file==='index'||!file?'home':file),hash=aliases[requested]||requested,target=sub[hash]||hash,page=routes.includes(target)?target:'home',changed=active!==page;
  if(page!=='digital')document.getElementById('recitation-audio').pause();
  active=page;document.body.dataset.view=page;
- routes.forEach(id=>{const el=document.getElementById(id);el.hidden=id!==page;el.classList.toggle('active',id===page)});
- document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===page){a.classList.add('current');a.setAttribute('aria-current','page')}else{a.classList.remove('current');a.removeAttribute('aria-current')}});
- if(sub[hash]) requestAnimationFrame(()=>document.getElementById(hash).scrollIntoView({behavior:reduce||changed||initial?'instant':'smooth'}));
+ routes.forEach(id=>{const el=document.getElementById(engineeringPages.has(id)?'view-'+id:id);el.hidden=id!==page;el.classList.toggle('active',id===page)});
+ const navPage=page==='tools'?'tools':engineeringPages.has(page)?'engineering':page;
+ document.querySelectorAll('[data-quick]').forEach(a=>{const key=hash==='projects'||hash==='case-studies'?'projects':page;if(a.dataset.quick===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===navPage){a.classList.add('current');a.setAttribute('aria-current','page')}else{a.classList.remove('current');a.removeAttribute('aria-current')}});
+ const slug=page==='home'?'index':page==='tools'?'tools':engineeringPages.has(page)?'engineering':page;
+ const u=new URL(slug+'.html',location.href);u.search=location.search;u.hash=routes.includes(target)?hash:'home';
+ if(u.href!==location.href)history.replaceState(history.state,'',u.href);
+ document.title=(navPage==='home'?'Ali Tarek Nasr | ELV & Integrated Technology Solutions Engineer':(document.querySelector('#'+(engineeringPages.has(page)?'view-'+page:page))?.getAttribute('aria-label')||page[0].toUpperCase()+page.slice(1))+' | Ali Tarek Nasr');
+ if(sub[hash]&&!hash.startsWith('tool-')) requestAnimationFrame(()=>document.getElementById(hash)?.scrollIntoView({behavior:reduce||changed||initial?'instant':'smooth'}));
  else window.scrollTo({top:0,behavior:'instant'});
+ document.documentElement.classList.remove('ref-loading');
  for(const s of scenes)s.dirty=true;
  scheduleScenes();
- document.querySelectorAll('.engineering-local a').forEach(a=>{if(a.hash==='#'+hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ document.dispatchEvent(new CustomEvent('atn:route',{detail:{page,hash}}));
 }
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;
+ const url=new URL(a.href,location.href);if(url.origin!==location.origin||!url.hash||url.hash==='#main-content'||url.pathname.includes('/journey/'))return;
+ const h=url.hash.slice(1);if(!routes.includes(h)&&!sub[h]&&!aliases[h])return;
+ e.preventDefault();if(location.hash===url.hash)route();else location.hash=h;
+});
+document.addEventListener('change',e=>{if(e.target.matches('[data-ref-switch]'))location.hash=e.target.value});
+window.addEventListener('popstate',()=>{if(!location.hash)route()});
 const list = document.getElementById('project-list');
 const sectorFilter = document.getElementById('sector-filter');
 const count = document.getElementById('project-count');
@@ -88,7 +108,6 @@ function renderProjects(region = projectRegion) {
 }
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});renderProjects(b.dataset.region)}));sectorFilter.addEventListener('change',()=>{projectSector=sectorFilter.value;renderProjects()});renderProjects();
 const tabs=document.getElementById('vendor-tabs'),names=document.getElementById('vendor-names');let selectedVendor='Networking';function selectVendor(k){selectedVendor=k;for(const b of tabs.children){b.textContent=tr(b.dataset.vendor);const chosen=b.dataset.vendor===k;b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen))}names.replaceChildren(...vendorData[k].map(n=>{const e=document.createElement('div');e.className='vendor-logo-card';if(typeof brandAssets!=='undefined'&&brandAssets[n]){const img=document.createElement('img');img.src='vendor/brands/'+brandAssets[n]+(brandAssets[n].endsWith('.png')?'':'.svg');img.alt='';img.loading='lazy';e.append(img)}const name=document.createElement('span');name.textContent=n;e.append(name);return e}))}Object.keys(vendorData).forEach(k=>{const b=document.createElement('button');b.dataset.vendor=k;b.textContent=tr(k);b.addEventListener('click',()=>selectVendor(k));tabs.append(b)});selectVendor('Networking');
-const f=n=>Math.round(n).toLocaleString('en-US');const qty=document.getElementById('qty'),cost=document.getElementById('cost'),margin=document.getElementById('margin');function calculate(){const q=+qty.value,c=+cost.value,m=+margin.value,loss=q*c,sales=loss/(m/100);document.getElementById('q-out').textContent=f(q);document.getElementById('c-out').textContent=f(c)+' '+tr('SAR');document.getElementById('m-out').textContent=m+'%';for(const [id,val] of [['loss',loss],['sales',sales]]){const el=document.getElementById(id),small=document.createElement('small');small.textContent=tr('SAR');el.replaceChildren(document.createTextNode(f(val)+' '),small)}document.getElementById('lossbar').style.width=m+'%';document.getElementById('salesbar').style.width='100%'}[qty,cost,margin].forEach(e=>e.addEventListener('input',calculate));calculate();
 const systems={cctv:['CCTV','SURVEILLANCE DESIGN','Coverage is a design decision.','Define the visual task, then evaluate scene geometry, optics, recording and network capacity.',['Field of view','Optical task','Retention'],'#72e6d2'],network:['ICT / FIBER','NETWORK ENGINEERING','Capacity must be planned.','Consider topology, traffic, optical links, port allocation and failure domains before selecting the equipment.',['Bandwidth','Fiber links','Redundancy'],'#83b9ff'],access:['ACCESS CONTROL','IDENTITY & ACCESS','Controlled movement.','Coordinate readers, door interfaces, power and permitted access with the building requirements.',['Door schedule','Interfaces','Power'],'#edc980'],fire:['FIRE ALARM','LIFE SAFETY SYSTEMS','Design against the brief.','Coordinate the required alarm system with applicable project specifications and specialist review. This demonstration is not a fire-safety design.',['Device layouts','Cause & effect','Approval'],'#ff9b82'],home:['AUTOMATION','SMART BUILDINGS & HOMES','One coordinated experience.','Translate user requirements into connected lighting, comfort and room-control scenarios.',['Lighting','GRMS','User scenarios'],'#c0e879']};let mode='cctv';
 function setSystem(next){mode=next;const s=systems[mode];document.querySelectorAll('[data-system]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.system===mode)));document.getElementById('mode-label').textContent=tr(s[0]);document.getElementById('system-label').textContent=tr(s[1]);document.getElementById('system-title').textContent=tr(s[2]);document.getElementById('system-text').textContent=tr(s[3]);document.getElementById('system-checks').replaceChildren(...s[4].map(v=>{const span=document.createElement('span');span.textContent=tr(v);return span}));for(const c of scenes)c.dirty=true;scheduleScenes()}
 document.querySelectorAll('[data-system]').forEach(b=>b.addEventListener('click',()=>setSystem(b.dataset.system)));
@@ -116,7 +135,7 @@ audio.addEventListener('loadedmetadata',()=>{seek.disabled=!Number.isFinite(audi
 audio.addEventListener('timeupdate',()=>{stageCurrent.textContent=timeText(audio.currentTime);if(Number.isFinite(audio.duration)&&audio.duration>0){seek.value=100*audio.currentTime/audio.duration;stage.style.setProperty('--play-progress',seek.value+'%')}});
 seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(seek.value)/100});
 if(!reduce&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('shown');observer.unobserve(e.target)}}},{threshold:.09});for(const el of document.querySelectorAll('.reveal')){el.classList.add('motion-ready');observer.observe(el)}}
-document.addEventListener('site:language',()=>{renderProjects(projectRegion);selectVendor(selectedVendor);calculate();setSystem(mode);audioState();setAudioMessage(audioMessage)});setSystem(mode);audioState();window.addEventListener('hashchange',()=>route());route(true);scheduleScenes();document.addEventListener('visibilitychange',scheduleScenes);
+document.addEventListener('site:language',()=>{renderProjects(projectRegion);selectVendor(selectedVendor);setSystem(mode);audioState();setAudioMessage(audioMessage)});setSystem(mode);audioState();window.addEventListener('hashchange',()=>route());route(true);scheduleScenes();document.addEventListener('visibilitychange',scheduleScenes);
 motionPreference.addEventListener('change', event => {
  reduce = event.matches;
  for (const scene of scenes) scene.dirty = true;

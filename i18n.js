@@ -1,6 +1,6 @@
 /* Local bilingual content. All dynamic components use the same translation function. */
 (() => {
- const messages={...(typeof release18Text==='undefined'?{}:release18Text),
+ const messages={...(typeof release19Text==='undefined'?{}:release19Text),...(typeof release18Text==='undefined'?{}:release18Text),
 "Fiber design":"تصميم الفايبر",
 "Treat optical power as a budget: combine attenuation, connectors and splices, then reserve margin for ageing and maintenance.":"تعامل مع القدرة الضوئية كميزانية: اجمع التوهين وفقد الموصلات واللحامات، ثم أضف هامشًا للتقادم والصيانة.",
 "CCTV coverage":"تغطية المراقبة",
@@ -812,7 +812,7 @@
  try{const saved=localStorage.getItem('atn.language');if(saved==='ar')lang='ar';}catch{}
  const tr=value=>lang==='ar'?(messages[value]??value):value;
  const entries=[];
- const skip='script, style, .atn-mark, .litardha-latin, [lang="ar"], .language-switch, #project-list, #vendor-tabs, #vendor-names, .lab-info, [data-hc-dynamic], [data-hc-room-level], [data-qarar-dynamic], #project-count, #sector-filter, #smart-scene-label, #smart-curtain-readout, #smart-curtain-button, #mode-label, #q-out, #c-out, #m-out, #loss, #sales, #audio-status, #litardha-stage-status, #play-icon, #stage-time, #audio-current, #audio-duration';
+ const skip='[data-v19-local], script, style, .atn-mark, .litardha-latin, [lang="ar"], .language-switch, #project-list, #vendor-tabs, #vendor-names, .lab-info, [data-hc-dynamic], [data-hc-room-level], [data-qarar-dynamic], #project-count, #sector-filter, #smart-scene-label, #smart-curtain-readout, #smart-curtain-button, #mode-label, #q-out, #c-out, #m-out, #loss, #sales, #audio-status, #litardha-stage-status, #play-icon, #stage-time, #audio-current, #audio-duration';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
   const node=walker.currentNode;
