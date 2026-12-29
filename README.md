@@ -5,7 +5,7 @@ Professional portfolio for Ali Tarek Nasr — ELV & Integrated Technology Soluti
 **Ali Tarek Nasr (علي طارق نصر)** — متخصص في تصميم حلول التيار الخفيف وتقنية المعلومات والاتصالات وهندسة ما قبل البيع والأتمتة الذكية والبرمجيات.
 
 - [Official portfolio / الموقع الرسمي](https://alitarek-x.github.io/ATN-Portfolio/)
-- [Arabic portfolio / النسخة العربية](https://alitarek-x.github.io/ATN-Portfolio/ar/) (available after approved V20 release)
+- [Arabic portfolio / النسخة العربية](https://alitarek-x.github.io/ATN-Portfolio/ar/) (Arabic portfolio)
 - [LinkedIn](https://www.linkedin.com/in/alitareknasr/)
 
 ## Run locally
@@ -103,3 +103,12 @@ Validation: `python tools/check_site.py`, `node tools/check_profile.cjs`, `node 
 
 Development validation (Python 3 and lxml): `python tools/validate-personal-seo.py`.
 Keep the static page metadata, `tools/personal-seo.json` and `personal-seo.js` synchronized when changing the SEO identity or routes; this validation checks their agreement. V20 is a review branch only. Browser-based verification is still required before production release.
+
+## V20.2 — Personal Entity & Semantic Search (review candidate)
+
+- Single stable Person ID across every English and Arabic canonical and legacy route. Localized name, confirmed public LinkedIn handle, bilingual counterpart, descriptive identity and existing links and specializations.
+- Direct, human-readable identification in the existing home and profile copy; titles and descriptions updated only for profile search intent. No keyword lists, new landing pages, CSS changes, or new tracking.
+- Consistent Open Graph site name preference; Google site names are not guaranteed for project subdirectories. No unverified aliases, credentials or private details.
+- Static metadata and runtime config stay in sync. Sitemap and Google ownership verification unchanged. No root-host robots policy claimed.
+- Cache revision 20.2.0. Review locally using a loopback-only server with X-Robots-Tag noindex; do not deploy or merge this review branch without Ali’s final approval.
+- Run the existing checks and the extended personal SEO validator. Search ranking and AI answers require post-approval measurement; this release does not guarantee either.

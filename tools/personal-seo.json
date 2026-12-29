@@ -25,11 +25,11 @@
     },
     "profile": {
       "file": "profile.html",
-      "en": "Professional Profile | Ali Tarek Nasr",
-      "ar": "الملف المهني | علي طارق نصر",
+      "en": "Who is Ali Tarek Nasr? | Professional Profile",
+      "ar": "من هو علي طارق نصر؟ | الملف المهني",
       "description": {
-        "en": "Professional experience, education, systems design and technical presales practice of Ali Tarek Nasr in Saudi Arabia and Egypt.",
-        "ar": "الخبرات المهنية والمؤهلات والمسيرة العملية لعلي طارق نصر في تصميم الأنظمة وهندسة ما قبل البيع في السعودية ومصر."
+        "en": "Meet Ali Tarek Nasr, an ELV and ICT technical presales specialist in Jeddah, Saudi Arabia. Explore his professional experience, systems design and independent software work.",
+        "ar": "تعرّف على علي طارق نصر، متخصص التيار الخفيف وتقنية المعلومات والاتصالات وما قبل البيع في جدة. استكشف خبراته في تصميم الأنظمة وتطوير البرمجيات المستقلة."
       }
     },
     "engineering": {
@@ -122,5 +122,11 @@
         "ar": "تطبيق إسلامي باللغة العربية لقراءة القرآن والاستماع إليه والوصول إلى المراجع الإسلامية والأذكار اليومية."
       }
     }
-  ]
+  ],
+  "publicHandle": "alitareknasr",
+  "siteName": "ATN Portfolio",
+  "personDescription": {
+    "en": "Ali Tarek Nasr (علي طارق نصر) is an ELV and ICT technical presales specialist based in Jeddah, Saudi Arabia.",
+    "ar": "علي طارق نصر (Ali Tarek Nasr) متخصص في تصميم حلول أنظمة التيار الخفيف (ELV) وتقنية المعلومات والاتصالات (ICT) وما قبل البيع التقني، ويعمل في جدة بالمملكة العربية السعودية."
+  }
 }

@@ -1,4 +1,4 @@
-"""Validate V20.1 static SEO, content and route metadata without executing JS."""
+"""Validate V20.2 static SEO, content and route metadata without executing JS."""
 from pathlib import Path
 from lxml import html, etree
 import json, re, urllib.parse
@@ -22,7 +22,15 @@ for key,entry in pages.items():
   schema=json.loads(doc.xpath('//script[@id="atn-person-schema"]/text()')[0])
   person=schema if key=='home' else schema['mainEntity'] if key=='profile' else schema['about']
   assert person['@id']==base+'#person' and person['name']==cfg['name'][lang] and person['sameAs']==cfg['sameAs'] and person['knowsAbout']==cfg['knowsAbout'][lang],path
-  assert person['alternateName']==cfg['name']['ar' if lang=='en' else 'en'],path
+  assert person['alternateName']==[cfg['name']['ar' if lang=='en' else 'en'],cfg['publicHandle']],path
+  assert person['description']==cfg['personDescription'][lang],path
+  assert person['image']==base+cfg['image'] and person['jobTitle']==cfg['jobTitle'][lang],path
+  assert doc.xpath('//meta[@property="og:site_name"]/@content')==[cfg['siteName']],path
+  assert not doc.xpath('//meta[@name="keywords"]'),path
+  if key in ('home','profile'):
+   visible=active[0].text_content()
+   assert cfg['personDescription'][lang] in visible,path
+   assert cfg['name']['ar' if lang=='en' else 'en'] in visible,path
   if key in ('home','profile'):assert cfg['name'][lang].lower() in active[0].text_content().lower(),path
   if key=='engineering':
    cards=active[0].xpath('.//*[@id="project-list"]/article');items=schema['mainEntity']['itemListElement']
@@ -40,11 +48,18 @@ for key,entry in pages.items():
    if target.startswith('ar/') and (target.endswith('.html') or target.endswith('/')):assert (root/(target if target.endswith('.html') else target+'index.html')).exists(),(path,a)
   print('PASS',path)
 actual=set(etree.parse(str(root/'sitemap.xml')).xpath('//s:loc/text()',namespaces={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}));assert actual==expected
-for p in root.glob('*.html'):
+for p in [*root.glob('*.html'),*(root/'ar').glob('*.html')]:
  if p.name.startswith('google'):continue
  doc=parse(p);assert len(doc.xpath('//section[contains(concat(" ",normalize-space(@class)," ")," page ") and not(@hidden)]'))==1,p
  ids=doc.xpath('//*[@id]/@id');assert len(ids)==len(set(ids)),p
- assert len(doc.xpath('//script[@id="atn-person-schema"]'))==1,p
+ nodes=doc.xpath('//script[@id="atn-person-schema"]/text()');assert len(nodes)==1,p
+ schema=json.loads(nodes[0]);person=schema if schema['@type']=='Person' else schema['mainEntity'] if schema['@type']=='ProfilePage' else schema['about']
+ lang=doc.xpath('/html/@lang')[0]
+ assert person['@id']==base+'#person',p
+ assert person['alternateName']==[cfg['name']['ar' if lang=='en' else 'en'],cfg['publicHandle']],p
+ assert person['description']==cfg['personDescription'][lang],p
+ assert doc.xpath('//meta[@property="og:site_name"]/@content')==[cfg['siteName']],p
+ assert 'personal-seo.js?v=20.2.0' in doc.xpath('//script/@src'),p
 runtime=(root/'personal-seo.js').read_text();assert json.loads(runtime.split('const config=',1)[1].split(';\n',1)[0])==cfg
 assert (root/'googlebc12f188ac3361ee.html').read_text()=='google-site-verification: googlebc12f188ac3361ee.html'
 print('PASS sitemap, canonical routes, identity, all project records, legacy aliases and verification file')
