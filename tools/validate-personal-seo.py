@@ -1,50 +1,50 @@
+"""Validate V20.1 static SEO, content and route metadata without executing JS."""
 from pathlib import Path
-from lxml import html,etree
-import json,urllib.parse,re
-out=Path(__file__).resolve().parents[1]
-config=json.loads((out/'tools/personal-seo.json').read_text());site=config['base']; pages=config['pages']; expected=set()
-ids=lambda t: sorted(t.xpath('//*[@id]/@id'))
-src=html.parse(str(out/'index.html')); orig_ids=[i for i in ids(src) if i!='atn-person-schema']
-for key,p in pages.items():
- f=p['file'] or 'index.html'
- for lang in ['en','ar']:
-  rel=('ar/' if lang=='ar' else '')+f; t=html.parse(str(out/rel))
-  url=site+('ar/' if lang=='ar' else '')+p['file'];expected.add(url)
-  assert t.xpath('/html/@lang')==[lang],rel
-  assert t.xpath('/html/@dir')==['rtl' if lang=='ar' else 'ltr'],rel
-  assert t.xpath('//title/text()')==[p[lang]],rel
-  assert t.xpath('//meta[@name="description"]/@content')==[p['description'][lang]],rel
-  assert t.xpath('//link[@rel="canonical"]/@href')==[url],rel
-  assert t.xpath('//meta[@name="robots"]/@content')==['index,follow'],rel
-  assert {e.get('hreflang'):e.get('href') for e in t.xpath('//link[@hreflang]')}=={'en':site+p['file'],'ar':site+'ar/'+p['file'],'x-default':site+p['file']},rel
-  visible=t.xpath('//section[contains(concat(" ",normalize-space(@class)," ")," page ") and not(@hidden)]')
-  assert len(visible)==1,rel
-  schema=t.xpath('//script[@type="application/ld+json"]/text()')
-  if key in ('home','profile'):
-   node=json.loads(schema[0]);person=node.get('mainEntity',node)
-   assert person['name']==config['name'][lang]
-   assert person['@id']==site+'#person'
-   assert person['sameAs']==config['sameAs']
-   if lang=='ar':assert 'علي طارق نصر' in visible[0].text_content()
-  else:assert not schema
-  assert [i for i in ids(t) if i!='atn-person-schema']==orig_ids,rel
-  # Relative HTML navigation must resolve to an actual candidate page or existing root asset.
-  b=site+('ar/' if lang=='ar' else '')
-  if lang=='ar':b=urllib.parse.urljoin(url,t.xpath('//base/@href')[0])
-  for a in t.xpath('//a[@href]'):
-   h=a.get('href')
-   if h.startswith(('https:','mailto:','tel:','#','http:')):continue
-   resolved=urllib.parse.urljoin(b,h)
-   path=urllib.parse.urlparse(resolved).path.removeprefix('/ATN-Portfolio/')
-   if path.startswith('ar/') and (path.endswith('.html') or path.endswith('/')):
-    assert (out/(path if path.endswith('.html') else path+'index.html')).exists(),(rel,h,path)
-  print('PASS',rel)
-ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
-actual=set(etree.parse(str(out/'sitemap.xml')).xpath('//s:loc/text()',namespaces=ns))
-assert actual==expected
-for file in out.glob('*.html'):
- t=html.parse(str(out/file.name));assert len(t.xpath('//section[contains(concat(" ",normalize-space(@class)," ")," page ") and not(@hidden)]'))==1
- assert [i for i in ids(t) if i!='atn-person-schema']==orig_ids,file.name
-runtime=(out/'personal-seo.js').read_text()
-assert json.loads(runtime.split('const config=',1)[1].split(';',1)[0])==config
-print('PASS sitemap, all legacy aliases, DOM IDs, runtime metadata and locale routes')
+from lxml import html, etree
+import json, re, urllib.parse
+root=Path(__file__).resolve().parents[1]
+cfg=json.loads((root/'tools/personal-seo.json').read_text()); base=cfg['base']; pages=cfg['pages']
+projects=json.loads(re.search(r'const projectData\s*=\s*(\[.*?\]);',(root/'portfolio-data.js').read_text(),re.S).group(1))
+expected=set()
+def parse(p):return html.parse(str(p))
+for key,entry in pages.items():
+ for lang in ('en','ar'):
+  path=('ar/' if lang=='ar' else '')+(entry['file'] or 'index.html');doc=parse(root/path)
+  url=base+('ar/' if lang=='ar' else '')+entry['file'];expected.add(url)
+  assert doc.xpath('/html/@lang')==[lang],path
+  assert doc.xpath('/html/@dir')==['rtl' if lang=='ar' else 'ltr'],path
+  assert doc.xpath('//title/text()')==[entry[lang]],path
+  assert doc.xpath('//meta[@name="description"]/@content')==[entry['description'][lang]],path
+  assert doc.xpath('//link[@rel="canonical"]/@href')==[url],path
+  assert doc.xpath('//meta[@name="robots"]/@content')==['index,follow'],path
+  assert {e.get('hreflang'):e.get('href') for e in doc.xpath('//link[@hreflang]')}=={'en':base+entry['file'],'ar':base+'ar/'+entry['file'],'x-default':base+entry['file']},path
+  active=doc.xpath('//section[contains(concat(" ",normalize-space(@class)," ")," page ") and not(@hidden)]');assert len(active)==1,path
+  schema=json.loads(doc.xpath('//script[@id="atn-person-schema"]/text()')[0])
+  person=schema if key=='home' else schema['mainEntity'] if key=='profile' else schema['about']
+  assert person['@id']==base+'#person' and person['name']==cfg['name'][lang] and person['sameAs']==cfg['sameAs'] and person['knowsAbout']==cfg['knowsAbout'][lang],path
+  assert person['alternateName']==cfg['name']['ar' if lang=='en' else 'en'],path
+  if key in ('home','profile'):assert cfg['name'][lang].lower() in active[0].text_content().lower(),path
+  if key=='engineering':
+   cards=active[0].xpath('.//*[@id="project-list"]/article');items=schema['mainEntity']['itemListElement']
+   assert len(cards)==len(items)==len(projects)==14,path
+   for i,(card,item) in enumerate(zip(cards,items),1):
+    assert card.get('id')=='project-entry-'+str(i) and item['position']==i
+    assert card.xpath('./h3/text()')==[item['item']['name']]
+    assert item['item']['description'] in card.text_content()
+    assert len(card.xpath('./p'))==3
+  if key=='digital':assert len(schema['mainEntity']['itemListElement'])==2
+  ids=doc.xpath('//*[@id]/@id');assert len(ids)==len(set(ids)),path
+  for a in doc.xpath('//a/@href'):
+   if a.startswith(('https:','http:','mailto:','tel:','#')):continue
+   target=urllib.parse.urlparse(urllib.parse.urljoin(base,a)).path.removeprefix('/ATN-Portfolio/')
+   if target.startswith('ar/') and (target.endswith('.html') or target.endswith('/')):assert (root/(target if target.endswith('.html') else target+'index.html')).exists(),(path,a)
+  print('PASS',path)
+actual=set(etree.parse(str(root/'sitemap.xml')).xpath('//s:loc/text()',namespaces={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}));assert actual==expected
+for p in root.glob('*.html'):
+ if p.name.startswith('google'):continue
+ doc=parse(p);assert len(doc.xpath('//section[contains(concat(" ",normalize-space(@class)," ")," page ") and not(@hidden)]'))==1,p
+ ids=doc.xpath('//*[@id]/@id');assert len(ids)==len(set(ids)),p
+ assert len(doc.xpath('//script[@id="atn-person-schema"]'))==1,p
+runtime=(root/'personal-seo.js').read_text();assert json.loads(runtime.split('const config=',1)[1].split(';\n',1)[0])==cfg
+assert (root/'googlebc12f188ac3361ee.html').read_text()=='google-site-verification: googlebc12f188ac3361ee.html'
+print('PASS sitemap, canonical routes, identity, all project records, legacy aliases and verification file')

@@ -7,6 +7,7 @@ const engineeringPages=new Set(['smart-home','eng-lab','tools','commercial','ven
 const toolNames=['cctv','poe','fiber','raid','ups','ip','rack'];
 const sub={'ecosystem':'home','transformation':'home','home-practice':'home','career-journey':'profile','engineering-perspective':'profile','insights':'profile','projects':'engineering','case-studies':'engineering','showcase':'eng-lab','digital-work':'digital','qarar':'digital','litardha':'digital','litardha-showcase':'digital'};
 for(const k of toolNames)sub['tool-'+k]='tools';
+for(let i=1;i<=projectData.length;i++)sub['project-entry-'+i]='engineering';
 const aliases={'eng-case':'projects','midad':'litardha','midad-showcase':'litardha-showcase'};
 let active='home';
 function route(initial=false){
@@ -22,6 +23,7 @@ function route(initial=false){
  const u=new URL(slug==='index'?'./':slug+'.html',location.href);u.search=location.search;u.hash=routes.includes(target)?hash:'home';
  if(u.href!==location.href)history.replaceState(history.state,'',u.href);
  if(window.atnSeo)window.atnSeo.apply(navPage);else document.title=(navPage==='home'?'Ali Tarek Nasr | ELV & Integrated Technology Solutions Engineer':(document.querySelector('#'+(engineeringPages.has(page)?'view-'+page:page))?.getAttribute('aria-label')||page[0].toUpperCase()+page.slice(1))+' | Ali Tarek Nasr');
+ if(/^project-entry-\d+$/.test(hash)&&!document.getElementById(hash)){projectSector='all';document.querySelector('.filter[data-region="all"]')?.click();}
  if(sub[hash]&&!hash.startsWith('tool-')) requestAnimationFrame(()=>document.getElementById(hash)?.scrollIntoView({behavior:reduce||changed||initial?'instant':'smooth'}));
  else window.scrollTo({top:0,behavior:'instant'});
  document.documentElement.classList.remove('ref-loading');
@@ -91,7 +93,7 @@ function renderProjects(region = projectRegion) {
   back.textContent=tr('Back to overview');back.className='project-back-hint';
   rear.append(scope,heading,summary,read,back);
   card.classList.add('flip-project');card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-expanded','false');card.setAttribute('aria-label',tr(project.title)+' — '+tr('View details'));
-  const rotor=document.createElement("div");rotor.className="project-rotor";rotor.append(front,rear);card.append(rotor);card.dataset.caseIndex=idx;
+  const rotor=document.createElement("div");rotor.className="project-rotor";rotor.append(front,rear);card.append(rotor);card.dataset.caseIndex=idx;card.id="project-entry-"+(idx+1);
   let pinned=false,hovered=false;
   const sync=()=>{const on=pinned||hovered;if(card.classList.contains('is-flipped')!==on){card.classList.toggle('is-flipped',on);document.dispatchEvent(new Event('atn:flip'));}read.tabIndex=on?0:-1;back.tabIndex=on?0:-1;card.setAttribute('aria-expanded',String(on));front.setAttribute('aria-hidden',String(on));rear.setAttribute('aria-hidden',String(!on));};
   const toggle=()=>{if(pinned){pinned=false;hovered=false;}else pinned=true;sync();};

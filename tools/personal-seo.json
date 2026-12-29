@@ -1,15 +1,126 @@
 {
-  "base":"https://alitarek-x.github.io/ATN-Portfolio/",
-  "name":{"en":"Ali Tarek Nasr","ar":"علي طارق نصر"},
-  "jobTitle":{"en":"ELV & ICT Presales Specialist","ar":"متخصص في تصميم حلول ELV وICT وهندسة ما قبل البيع"},
-  "image":"portrait-linkedin.webp",
-  "sameAs":["https://www.linkedin.com/in/alitareknasr/","https://github.com/AliTarek-X"],
-  "pages":{
-    "home":{"file":"","en":"Ali Tarek Nasr | ELV & ICT Presales Specialist","ar":"علي طارق نصر | متخصص في تصميم حلول ELV وICT","description":{"en":"Ali Tarek Nasr — ELV and ICT technical presales, systems design, smart automation and independent software products in Saudi Arabia.","ar":"علي طارق نصر، متخصص في تصميم أنظمة التيار الخفيف وتقنية المعلومات والاتصالات وهندسة ما قبل البيع والأتمتة الذكية وتطوير البرمجيات في السعودية."}},
-    "profile":{"file":"profile.html","en":"Professional Profile | Ali Tarek Nasr","ar":"الملف المهني | علي طارق نصر","description":{"en":"Professional experience, education, systems design and technical presales practice of Ali Tarek Nasr in Saudi Arabia and Egypt.","ar":"الخبرات المهنية والمؤهلات والمسيرة العملية لعلي طارق نصر في تصميم الأنظمة وهندسة ما قبل البيع في السعودية ومصر."}},
-    "engineering":{"file":"engineering.html","en":"ELV & ICT Engineering Portfolio | Ali Tarek Nasr","ar":"الأعمال الهندسية للتيار الخفيف والاتصالات | علي طارق نصر","description":{"en":"Selected ELV and ICT project scopes, systems integration, technical design, smart buildings and engineering practice.","ar":"أعمال مختارة في تصميم وتكامل أنظمة التيار الخفيف والاتصالات والمباني الذكية وممارسة الهندسة الفنية."}},
-    "tools":{"file":"tools.html","en":"Engineering Calculators | Ali Tarek Nasr","ar":"الحاسبات الهندسية | علي طارق نصر","description":{"en":"Engineering calculators for CCTV storage, PoE, fiber link budget, RAID, UPS, IP subnetting and rack planning.","ar":"حاسبات هندسية لتخزين كاميرات المراقبة وميزانية PoE والفايبر وRAID وUPS وتقسيم الشبكات وتنظيم الراك."}},
-    "digital":{"file":"digital.html","en":"Digital Studio | Ali Tarek Nasr","ar":"الاستوديو الرقمي | علي طارق نصر","description":{"en":"Independent digital products, software architecture and application development by Ali Tarek Nasr.","ar":"المنتجات الرقمية المستقلة ومعمارية البرمجيات وتطوير التطبيقات لعلي طارق نصر."}},
-    "contact":{"file":"contact.html","en":"Contact | Ali Tarek Nasr","ar":"التواصل | علي طارق نصر","description":{"en":"Professional contact and portfolio links for Ali Tarek Nasr, based in Jeddah, Saudi Arabia.","ar":"وسائل التواصل المهنية وروابط أعمال علي طارق نصر في جدة، المملكة العربية السعودية."}}
-  }
+  "base": "https://alitarek-x.github.io/ATN-Portfolio/",
+  "name": {
+    "en": "Ali Tarek Nasr",
+    "ar": "علي طارق نصر"
+  },
+  "jobTitle": {
+    "en": "ELV & ICT Presales Specialist",
+    "ar": "متخصص في تصميم حلول ELV وICT وهندسة ما قبل البيع"
+  },
+  "image": "portrait-linkedin.webp",
+  "sameAs": [
+    "https://www.linkedin.com/in/alitareknasr/",
+    "https://github.com/AliTarek-X"
+  ],
+  "pages": {
+    "home": {
+      "file": "",
+      "en": "Ali Tarek Nasr | ELV & ICT Presales Specialist",
+      "ar": "علي طارق نصر | متخصص في تصميم حلول ELV وICT",
+      "description": {
+        "en": "Ali Tarek Nasr — ELV and ICT technical presales, systems design, smart automation and independent software products in Saudi Arabia.",
+        "ar": "علي طارق نصر، متخصص في تصميم أنظمة التيار الخفيف وتقنية المعلومات والاتصالات وهندسة ما قبل البيع والأتمتة الذكية وتطوير البرمجيات في السعودية."
+      }
+    },
+    "profile": {
+      "file": "profile.html",
+      "en": "Professional Profile | Ali Tarek Nasr",
+      "ar": "الملف المهني | علي طارق نصر",
+      "description": {
+        "en": "Professional experience, education, systems design and technical presales practice of Ali Tarek Nasr in Saudi Arabia and Egypt.",
+        "ar": "الخبرات المهنية والمؤهلات والمسيرة العملية لعلي طارق نصر في تصميم الأنظمة وهندسة ما قبل البيع في السعودية ومصر."
+      }
+    },
+    "engineering": {
+      "file": "engineering.html",
+      "en": "ELV & ICT Engineering Portfolio | Ali Tarek Nasr",
+      "ar": "الأعمال الهندسية للتيار الخفيف والاتصالات | علي طارق نصر",
+      "description": {
+        "en": "Selected ELV and ICT project scopes, systems integration, technical design, smart buildings and engineering practice.",
+        "ar": "أعمال مختارة في تصميم وتكامل أنظمة التيار الخفيف والاتصالات والمباني الذكية وممارسة الهندسة الفنية."
+      }
+    },
+    "tools": {
+      "file": "tools.html",
+      "en": "Engineering Calculators | Ali Tarek Nasr",
+      "ar": "الحاسبات الهندسية | علي طارق نصر",
+      "description": {
+        "en": "Engineering calculators for CCTV storage, PoE, fiber link budget, RAID, UPS, IP subnetting and rack planning.",
+        "ar": "حاسبات هندسية لتخزين كاميرات المراقبة وميزانية PoE والفايبر وRAID وUPS وتقسيم الشبكات وتنظيم الراك."
+      }
+    },
+    "digital": {
+      "file": "digital.html",
+      "en": "Digital Studio | Ali Tarek Nasr",
+      "ar": "الاستوديو الرقمي | علي طارق نصر",
+      "description": {
+        "en": "Independent digital products, software architecture and application development by Ali Tarek Nasr.",
+        "ar": "المنتجات الرقمية المستقلة ومعمارية البرمجيات وتطوير التطبيقات لعلي طارق نصر."
+      }
+    },
+    "contact": {
+      "file": "contact.html",
+      "en": "Contact | Ali Tarek Nasr",
+      "ar": "التواصل | علي طارق نصر",
+      "description": {
+        "en": "Professional contact and portfolio links for Ali Tarek Nasr, based in Jeddah, Saudi Arabia.",
+        "ar": "وسائل التواصل المهنية وروابط أعمال علي طارق نصر في جدة، المملكة العربية السعودية."
+      }
+    }
+  },
+  "knowsAbout": {
+    "en": [
+      "ELV systems",
+      "ICT infrastructure",
+      "Technical pre-sales",
+      "Systems design",
+      "AutoCAD",
+      "CCTV",
+      "Access control",
+      "Fiber optic networks",
+      "Smart automation",
+      "Technical submittals",
+      "Bills of quantities",
+      "Independent software development"
+    ],
+    "ar": [
+      "أنظمة التيار الخفيف",
+      "البنية التحتية لتقنية المعلومات والاتصالات",
+      "هندسة ما قبل البيع",
+      "تصميم الأنظمة",
+      "AutoCAD",
+      "المراقبة بالكاميرات",
+      "التحكم في الدخول",
+      "شبكات الألياف الضوئية",
+      "الأتمتة الذكية",
+      "التقديمات الفنية",
+      "جداول الكميات",
+      "تطوير البرمجيات المستقلة"
+    ]
+  },
+  "products": [
+    {
+      "id": "qarar",
+      "name": {
+        "en": "Qarar ERP",
+        "ar": "قرار ERP"
+      },
+      "description": {
+        "en": "Independent ERP project designed to organize business records, workflows and reporting in a shared workspace.",
+        "ar": "مشروع ERP مستقل لتنظيم سجلات الأعمال ومسارات العمل والتقارير في مساحة عمل مشتركة."
+      }
+    },
+    {
+      "id": "litardha",
+      "name": {
+        "en": "LITARDHA",
+        "ar": "لِتَرْضَىٰ"
+      },
+      "description": {
+        "en": "Arabic-first Islamic app for reading and listening to the Quran, finding Islamic reference material and keeping up with daily remembrance.",
+        "ar": "تطبيق إسلامي باللغة العربية لقراءة القرآن والاستماع إليه والوصول إلى المراجع الإسلامية والأذكار اليومية."
+      }
+    }
+  ]
 }
