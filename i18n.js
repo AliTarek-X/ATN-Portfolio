@@ -808,8 +808,7 @@
  "On": "تشغيل"
 };
  const doc=document.documentElement;
- let lang='en';
- try{const saved=localStorage.getItem('atn.language');if(saved==='ar')lang='ar';}catch{}
+ let lang=/\/ar(?:\/|$)/.test(location.pathname)?'ar':'en';
  const tr=value=>lang==='ar'?(messages[value]??value):value;
  const entries=[];
  const skip='[data-v19-local], script, style, .atn-mark, .litardha-latin, [lang="ar"], .language-switch, #project-list, #vendor-tabs, #vendor-names, .lab-info, [data-hc-dynamic], [data-hc-room-level], [data-qarar-dynamic], #project-count, #sector-filter, #smart-scene-label, #smart-curtain-readout, #smart-curtain-button, #mode-label, #q-out, #c-out, #m-out, #loss, #sales, #audio-status, #litardha-stage-status, #play-icon, #stage-time, #audio-current, #audio-duration';
@@ -842,6 +841,7 @@
   if(emit)document.dispatchEvent(new CustomEvent('site:language',{detail:lang}));
  }
  window.siteI18n={t:tr,get language(){return lang},setLanguage,messages};
- document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>window.atnSeo?window.atnSeo.switchLanguage(b.dataset.lang):setLanguage(b.dataset.lang)));
  setLanguage(lang,false);
 })();
+

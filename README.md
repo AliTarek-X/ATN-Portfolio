@@ -1,6 +1,12 @@
-# ATN Portfolio
+# ATN Portfolio | علي طارق نصر
 
 Professional portfolio for Ali Tarek Nasr — ELV & Integrated Technology Solutions Engineer. Systems design, technical pre-sales, smart automation and independent digital products. The portfolio headline describes his professional specialization; career history preserves the actual job titles.
+
+**Ali Tarek Nasr (علي طارق نصر)** — متخصص في تصميم حلول التيار الخفيف وتقنية المعلومات والاتصالات وهندسة ما قبل البيع والأتمتة الذكية والبرمجيات.
+
+- [Official portfolio / الموقع الرسمي](https://alitarek-x.github.io/ATN-Portfolio/)
+- [Arabic portfolio / النسخة العربية](https://alitarek-x.github.io/ATN-Portfolio/ar/) (available after approved V20 release)
+- [LinkedIn](https://www.linkedin.com/in/alitareknasr/)
 
 ## Run locally
 
@@ -84,3 +90,16 @@ Validation: `python tools/check_site.py`, `node tools/check_profile.cjs`, `node 
 - Engineering overview contains projects and case studies; specialty views share the engineering URL and visible navigation. Old entry URLs remain functional. Tools is a separate principal destination with direct calculator switching.
 - Shared bilingual footer provides direct links to 29 destinations including all calculators, profile/CV, film, engineering areas, digital products and contact. Floating contact menu uses labeled pictograms.
 - Cache revision 19.2.3. Production repository is not part of this private preview.
+
+
+## V20.0 — Personal SEO review candidate
+
+- English and Arabic use distinct static URLs, a shared visual template and matching reciprocal hreflang metadata.
+- All six primary pages have per-language titles, descriptions and canonical URLs; legacy engineering and calculator aliases canonicalize to their parent routes.
+- The home and professional profile identify a single Person with consistent ID and official LinkedIn/GitHub links.
+- Sitemap lists the 12 canonical pages. No project-level robots.txt: robots.txt must be at the host root, which this project does not control.
+- Google Search Console verification and sitemap submission are separate post-approval actions; no ownership or indexing claims are made.
+- The old V19 preview notes above are historical; V20 must NOT be merged or published before Ali's approval.
+
+Development validation (Python 3 and lxml): `python tools/validate-personal-seo.py`.
+Keep the static page metadata, `tools/personal-seo.json` and `personal-seo.js` synchronized when changing the SEO identity or routes; this validation checks their agreement. V20 is a review branch only. Browser-based verification is still required before production release.

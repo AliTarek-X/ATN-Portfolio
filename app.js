@@ -19,9 +19,9 @@ function route(initial=false){
  document.querySelectorAll('[data-quick]').forEach(a=>{const key=hash==='projects'||hash==='case-studies'?'projects':page;if(a.dataset.quick===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===navPage){a.classList.add('current');a.setAttribute('aria-current','page')}else{a.classList.remove('current');a.removeAttribute('aria-current')}});
  const slug=page==='home'?'index':page==='tools'?'tools':engineeringPages.has(page)?'engineering':page;
- const u=new URL(slug+'.html',location.href);u.search=location.search;u.hash=routes.includes(target)?hash:'home';
+ const u=new URL(slug==='index'?'./':slug+'.html',location.href);u.search=location.search;u.hash=routes.includes(target)?hash:'home';
  if(u.href!==location.href)history.replaceState(history.state,'',u.href);
- document.title=(navPage==='home'?'Ali Tarek Nasr | ELV & Integrated Technology Solutions Engineer':(document.querySelector('#'+(engineeringPages.has(page)?'view-'+page:page))?.getAttribute('aria-label')||page[0].toUpperCase()+page.slice(1))+' | Ali Tarek Nasr');
+ if(window.atnSeo)window.atnSeo.apply(navPage);else document.title=(navPage==='home'?'Ali Tarek Nasr | ELV & Integrated Technology Solutions Engineer':(document.querySelector('#'+(engineeringPages.has(page)?'view-'+page:page))?.getAttribute('aria-label')||page[0].toUpperCase()+page.slice(1))+' | Ali Tarek Nasr');
  if(sub[hash]&&!hash.startsWith('tool-')) requestAnimationFrame(()=>document.getElementById(hash)?.scrollIntoView({behavior:reduce||changed||initial?'instant':'smooth'}));
  else window.scrollTo({top:0,behavior:'instant'});
  document.documentElement.classList.remove('ref-loading');
@@ -143,3 +143,4 @@ motionPreference.addEventListener('change', event => {
 });
 
 const skipLink=document.querySelector('.skip-content');skipLink.addEventListener('click',e=>{e.preventDefault();document.getElementById('main-content').focus();document.querySelector('.page.active').scrollIntoView({block:'start',behavior:'instant'})});
+
