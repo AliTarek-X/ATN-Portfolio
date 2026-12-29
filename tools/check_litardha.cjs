@@ -27,8 +27,8 @@ const attr=['LITARDHA visual themes','View the emerald visual identity at full s
 let storage = {};
 const doc = {documentElement:{},body:{},title:'Portfolio',createTreeWalker(){let n=0;return {nextNode(){this.currentNode=nodes[n++];return !!this.currentNode}}},
  querySelectorAll(sel){return sel==='[aria-label],[alt]'?attr:[]},dispatchEvent(){}};
-const ctx=vm.createContext({document:doc,NodeFilter:{SHOW_TEXT:4},window:{},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},CustomEvent:function(){}});
-vm.runInContext(read('i18n.js'),ctx);
+const ctx=vm.createContext({document:doc,location:{pathname:"/ATN-Portfolio/"},NodeFilter:{SHOW_TEXT:4},window:{},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},CustomEvent:function(){}});
+for(const file of ['release19-text.js','release18-data.js','i18n.js'])vm.runInContext(read(file),ctx);
 const i18n=ctx.window.siteI18n;
 assert.equal(i18n.language,'en');
 i18n.setLanguage('ar');
