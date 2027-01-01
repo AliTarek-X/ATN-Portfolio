@@ -8,6 +8,15 @@
  const localize=(el,en,ar)=>{if(!el)return;el.dataset.v19Local='';el.dataset.refEn=en;el.dataset.refAr=ar;el.textContent=lang()==='ar'?ar:en;};
  const grid=document.querySelector('#credentials .credential-grid');
  if(grid&&!grid.querySelector('[data-new-credential]'))grid.insertAdjacentHTML('beforeend',lang()==='ar'?extraAR:extraEN);
+ // Preserve the issuer's own visual identity within the credential cards.
+ const issuerLogos={"Dahua Technology":[["vendor/brands/dahua.png","Dahua Technology"]],"Siemens · Forage":[["logo-siemens.webp","Siemens"],["logo-forage.webp","Forage"]],"NETGEAR Academy":[["logo-netgear-academy.webp","NETGEAR Academy"]],"Cisco Networking Academy":[["vendor/brands/cisco.svg","Cisco"]],"KNX Association":[["logo-ets-ecampus.webp","ETS eCampus"]]};
+ document.querySelectorAll('#credentials .credential-top').forEach(top=>{
+   const mark=top.querySelector('.credential-mark'),logos=issuerLogos[top.firstElementChild?.textContent.trim()];
+   if(!mark||!logos)return;
+   const tile=document.createElement('span');tile.className='credential-brand-logo'+(logos.length>1?' credential-brand-logo--dual':'');
+   logos.forEach(([src,alt])=>{const img=document.createElement('img');img.src=src;img.alt=alt;img.decoding='async';tile.append(img);});
+   mark.replaceWith(tile);
+ });
  const intro=document.querySelector('#credentials .section-intro p:last-child');
  localize(intro,"Professional certifications and completed training across intelligent buildings, access control, cloud management, networking, AV and project management. Original certificate documents and available verification details are shown below.","اعتمادات مهنية وبرامج تدريبية مكتملة في المباني الذكية والتحكم بالدخول والإدارة السحابية والشبكات والأنظمة السمعية والبصرية وإدارة المشروعات. الوثائق الأصلية وتفاصيل التحقق المتاحة أدناه.");
  localize(document.querySelector('#credentials .credential-note'),"Issuer verification links are included where available. Training and job simulation certificates are distinguished from professional certifications.","تتوفر روابط التحقق لدى الجهة المانحة حيثما كانت متاحة. تُميَّز شهادات إتمام التدريب والمحاكاة الوظيفية عن الاعتمادات المهنية.");

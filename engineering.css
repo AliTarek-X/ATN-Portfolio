@@ -65,3 +65,11 @@
 @media(max-width:760px){.smart-intro{grid-template-columns:1fr;gap:16px;margin-bottom:27px}.smart-console{grid-template-columns:1fr}.smart-visual{min-height:300px;aspect-ratio:1.3}.smart-controls{padding:24px}.smart-practice{grid-template-columns:1fr;gap:24px}.smart-platforms{align-items:start;flex-direction:column}.smart-names{justify-content:flex-start}.credential-grid{grid-template-columns:1fr;gap:15px}.credential-card{min-height:0;padding:24px}.credential-main{min-height:0;margin-bottom:24px}.credential-meta strong{font-size:14px}.credential-top{margin-bottom:25px}.credential-card:hover{transform:none}}
 @media(max-width:410px){.smart-visual{min-height:270px;aspect-ratio:auto}.smart-readout{inset-inline:12px;bottom:12px;gap:5px}.smart-readout>div{padding:8px 10px}.smart-display{inset:15px 15px auto}.smart-window{inset-inline-end:12px}.smart-controls{padding:19px}.credential-actions{gap:10px}}
 @media(prefers-reduced-motion:reduce){.smart-live i{animation:none}.smart-visual>img,.smart-zone-light,.smart-window i,.credential-card{transition:none}}
+
+/* Issuer identity: compact, readable official marks on light and dark themes. */
+.credential-card .credential-top{gap:12px;min-height:46px;margin-bottom:22px}
+.credential-card .credential-top>span:first-child{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.credential-card .credential-brand-logo{display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:border-box;width:104px;max-width:48%;height:46px;padding:6px 7px;gap:3px;border-radius:8px;background:#fff;direction:ltr;overflow:hidden}
+.credential-card .credential-brand-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.credential-card .credential-brand-logo--dual{flex-direction:column}
+.credential-card .credential-brand-logo--dual img{max-height:16px;max-width:100%}

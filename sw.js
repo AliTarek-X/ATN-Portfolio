@@ -2,7 +2,8 @@ const CORE=["personal-seo.js?v=20.2.0","ar/","ar/index.html","ar/profile.html","
 CORE.push(...["profile.html", "engineering.html", "projects.html", "smart-home.html", "eng-lab.html", "tools.html", "commercial.html", "vendors.html", "credentials.html", "digital.html", "contact.html", "tool-cctv.html", "tool-poe.html", "tool-fiber.html", "tool-raid.html", "tool-ups.html", "tool-ip.html", "tool-rack.html", "refinement191.css?v=19.2.3", "refinement192.css?v=19.2.3"]);
 CORE.push("cert-siemens-forage-pm.webp", "cert-netgear-av-level1.webp", "cert-cisco-packet-tracer.webp");
 CORE.push("cert-knx-ets-ecampus.webp");
-const VERSION='atn-v20.2.2';
+CORE.push("engineering.css?v=20.2.3","credentials.js?v=20.2.3","vendor/brands/dahua.png","vendor/brands/cisco.svg","logo-siemens.webp","logo-forage.webp","logo-netgear-academy.webp","logo-ets-ecampus.webp");
+const VERSION='atn-v20.2.3';
 const SCOPE=self.registration.scope;
 const CACHE=VERSION+'-'+new URL(SCOPE).pathname.replace(/[^a-zA-Z0-9]/g,'_');
 const PRECACHE=new Set(CORE.map(x=>new URL(x,SCOPE).href));
